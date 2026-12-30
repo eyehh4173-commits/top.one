@@ -227,10 +227,24 @@ canvas#stage { display: block; width: 100%; height: 100%; }
   const loadedImgs = new Array(BOOKS.length).fill(null);
   BOOKS.forEach((b, i) => loadSmart(b.file, (im) => { loadedImgs[i] = im; }));
 
+  function loadAny(names, onLoad) {
+    const candidates = [];
+    names.forEach((n) => candidates.push(n, 'images/' + n, './' + n, './images/' + n));
+    let step = 0;
+    const tryNext = () => {
+      if (step >= candidates.length) return;
+      const im = new Image();
+      im.onload = () => onLoad(im);
+      im.onerror = () => { step++; tryNext(); };
+      im.src = candidates[step];
+    };
+    tryNext();
+  }
+
   let marawanImg = null;   // LEFT half: Eng. Marawan
   let marakbyImg = null;   // RIGHT half: Eng. Kamal El-Marakby
-  loadSmart('marawan.jpg',  (im) => { marawanImg = im; });
-  loadSmart('marawan2.jpg', (im) => { marakbyImg = im; });
+  loadAny(['marwan.jpg', 'marwan.jpg', 'marwan.jpeg', 'marwan.png'], (im) => { marawanImg = im; });
+  loadAny(['marwan1.jpg', 'marwan1.jpg', 'marwan2.jpg', 'marwan1.jpeg', 'marwan1.png'], (im) => { marakbyImg = im; });
 
   const particles = Array.from({ length: 42 }, (_, i) => ({
     x: (i * 197) % W, y: (i * 113) % H,
@@ -615,10 +629,10 @@ canvas#stage { display: block; width: 100%; height: 100%; }
       ctx.globalAlpha = fadeIn;
 
       // LEFT HALF (x: 0..640): marawan.jpg -> المهندس مروان
-      drawFullHalfPortrait(marawanImg, 0, 0, W / 2, H, zoom, 'marawan.jpg', '#38BDF8');
+      drawFullHalfPortrait(marawanImg, 0, 0, W / 2, H, zoom, 'marwan.jpg', '#38BDF8');
 
       // RIGHT HALF (x: 640..1280): marawan2.jpg -> المهندس كمال المراكبي
-      drawFullHalfPortrait(marakbyImg, W / 2, 0, W / 2, H, zoom, 'marawan2.jpg', '#F5B942');
+      drawFullHalfPortrait(marakbyImg, W / 2, 0, W / 2, H, zoom, 'marwan1.jpg', '#F5B942');
 
       // Subtle glowing divider seam between the two portraits
       const seam = ctx.createLinearGradient(0, 0, 0, H);
