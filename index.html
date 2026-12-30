@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+function postOpenLink(rawUrl){
+  if(typeof rawUrl!=='string'||!rawUrl)return false;
+  try{
+    var u=new URL(rawUrl,document.baseURI);
+    if(u.protocol!=='http:'&&u.protocol!=='https:')return false;
+    window.parent.postMessage({'type':'robinCanvasOpenLink','url':u.href},'*');
+    return true;
+  }catch(e){return false;}
+}
+var nativeOpen=window.open;
+window.open=function(url){
+  if(url!==undefined&&url!==null&&postOpenLink(String(url)))return null;
+  return nativeOpen.apply(window,arguments);
+};
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null){
+    if(postOpenLink(a.href))event.preventDefault();
+    return;
+  }
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بكادج الترم التاني — م. كمال المراكبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: #04060A;
+  color: #F4F8FC;
+  font-family: 'Cairo', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  overflow-x: hidden;
+}
+
+.video-shell {
+  width: 100%;
+  max-width: 1120px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #1E2D42;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(56, 189, 248, 0.14);
+  background: #060910;
+}
+
+canvas#stage { display: block; width: 100%; height: 100%; }
+
+.action-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 24px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.65; cursor: wait; }
+
+.btn-export {
+  background: linear-gradient(135deg, #F5B942, #FFD670);
+  color: #060910;
+  box-shadow: 0 8px 26px rgba(245, 185, 66, 0.28);
+}
+.btn-export:hover:not(:disabled) { box-shadow: 0 10px 32px rgba(245, 185, 66, 0.44); }
+
+.btn-copy {
+  background: #111A28;
+  color: #8EEAFF;
+  border-color: #253A56;
+}
+.btn-copy:hover { background: #182538; border-color: #38BDF8; }
+</style>
+</head>
+<body>
+
+  <div class="video-shell">
+    <canvas id="stage" width="1280" height="720"></canvas>
+  </div>
+
+  <div class="action-bar">
+    <button id="exportBtn" class="btn btn-export" type="button">تصدير الفيديو (16:9)</button>
+    <button id="copyBtn" class="btn btn-copy" type="button">نسخ الكود</button>
+  </div>
+
+<script>
+(() => {
+  const W = 1280, H = 720;
+  // Timeline (40s total):
+  // 00 - 03s : Intro
+  // 03 - 27s : 8 Books (3s each)
+  // 27 - 30s : All 8 Books together
+  // 30 - 40s : Full-screen split finale (marawan.jpg LEFT | marawan2.jpg RIGHT) for FULL 10 seconds
+  const INTRO_END = 3.0;
+  const BOOK_DUR = 3.0;
+  const BOOKS_END = INTRO_END + 8 * BOOK_DUR; // 27s
+  const ALL_BOOKS_END = BOOKS_END + 3.0;      // 30s
+  const TOTAL_DUR = ALL_BOOKS_END + 10.0;     // 40s
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const exportBtn = document.getElementById('exportBtn');
+  const copyBtn = document.getElementById('copyBtn');
+
+  const BOOKS = [
+    { num: '01', tag: 'CORE',     title: 'كتاب الشرح (الجزء الثاني)',   sub: 'البرمجة والذكاء الاصطناعي | The CodeFather', color: '#38BDF8', dark: '#0B2239', file: 'book1.jpg' },
+    { num: '02', tag: 'PRACTICE', title: 'كتاب التدريبات (الجزء الثاني)', sub: 'شبيه المراكبي / البرمجة والذكاء الاصطناعي', color: '#F5B942', dark: '#2E2109', file: 'book2.jpg' },
+    { num: '03', tag: 'CAMP 01',  title: 'معسكر الكنز (الترم الأول)',     sub: 'معسكر البرمجة | KAMALELMARAKBY.COM',         color: '#34D399', dark: '#082A20', file: 'book3.jpg' },
+    { num: '04', tag: 'CHESS',    title: 'معسكر البرمجة',                 sub: 'البرمجة يعني كمال المراكبي (غلاف الشطرنج)',  color: '#F5B942', dark: '#261C0A', file: 'book4.jpg', chess: true },
+    { num: '05', tag: 'EXAMS',    title: 'لو راجل حل',                    sub: 'امتحانات شاملة على المنهج بالكامل',          color: '#818CF8', dark: '#191D3D', file: 'book5.jpg' },
+    { num: '06', tag: 'SUMMARY',  title: 'خليك أنت المراكبي',             sub: 'لخص بإيدك (دفتر التلخيص)',                   color: '#34D399', dark: '#092B22', file: 'book6.jpg' },
+    { num: '07', tag: 'NOTES',    title: 'نوت بوك البرمجة',               sub: 'إنا لا نضيع أجر من أحسن عملا',               color: '#FB7185', dark: '#2E111E', file: 'book7.jpg' },
+    { num: '08', tag: 'STICKERS', title: 'ورقة الملصقات (Stickers)',      sub: 'عبارات تحفيزية وميمز المبرمجين',             color: '#F5B942', dark: '#2A200B', file: 'book8.jpg', stickers: true },
+  ];
+
+  function loadSmart(filename, onLoad) {
+    const candidates = [filename, 'images/' + filename, './' + filename, './images/' + filename];
+    let step = 0;
+    const tryNext = () => {
+      if (step >= candidates.length) return;
+      const im = new Image();
+      im.onload = () => onLoad(im);
+      im.onerror = () => { step++; tryNext(); };
+      im.src = candidates[step];
+    };
+    tryNext();
+  }
+
+  const loadedImgs = new Array(BOOKS.length).fill(null);
+  BOOKS.forEach((b, i) => loadSmart(b.file, (im) => { loadedImgs[i] = im; }));
+
+  let marawanImg = null;   // LEFT half: Eng. Marawan
+  let marakbyImg = null;   // RIGHT half: Eng. Kamal El-Marakby
+  loadSmart('marawan.jpg',  (im) => { marawanImg = im; });
+  loadSmart('marawan2.jpg', (im) => { marakbyImg = im; });
+
+  const particles = Array.from({ length: 42 }, (_, i) => ({
+    x: (i * 197) % W, y: (i * 113) % H,
+    vx: ((i % 5) - 2) * 14 + (i % 2 ? 8 : -8),
+    vy: ((i % 3) - 1) * 12 + 6,
+    r: 1.4 + (i % 3) * 0.9,
+  }));
+
+  const CODE_TOKENS = ['01', 'AI', 'fn', '{}', '=>', 'PY', 'JS', '++', '00', '11'];
+  const rainCols = Array.from({ length: 24 }, (_, i) => ({
+    x: 28 + i * 52, speed: 55 + (i * 19) % 75, offset: (i * 173) % H,
+    token: CODE_TOKENS[i % CODE_TOKENS.length],
+  }));
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const easeOutBack = (x) => {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+
+  function drawWrappedRTL(text, rightX, startY, maxWidth, lineHeight, font, color, revealRatio = 1) {
+    ctx.font = font;
+    ctx.textAlign = 'right';
+    ctx.direction = 'rtl';
+    ctx.fillStyle = color;
+
+    const visibleCount = Math.ceil(text.length * clamp01(revealRatio));
+    const words = text.slice(0, visibleCount).split(' ');
+    const lines = [];
+    let current = '';
+
+    for (let i = 0; i < words.length; i++) {
+      const test = current ? current + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = words[i];
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    lines.forEach((line, idx) => ctx.fillText(line, rightX, startY + idx * lineHeight));
+    return lines.length;
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Full-bleed portrait cover crop biased toward upper body / head with gentle zoom
+  function drawFullHalfPortrait(img, x, y, w, h, zoom = 1, placeholderLabel = '', accent = '#38BDF8') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+
+    if (img) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = Math.max(0, (img.height - sh) * 0.14);
+      }
+      // Subtle slow Ken Burns zoom centered nicely
+      const dw = w * zoom;
+      const dh = h * zoom;
+      const dx = x - (dw - w) / 2;
+      const dy = y - (dh - h) * 0.25;
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    } else {
+      const bg = ctx.createLinearGradient(x, y, x, y + h);
+      bg.addColorStop(0, '#131F31');
+      bg.addColorStop(1, '#070B12');
+      ctx.fillStyle = bg;
+      ctx.fillRect(x, y, w, h);
+
+      ctx.fillStyle = accent + '36';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h * 0.34, 78, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h * 0.85, 168, Math.PI, 0);
+      ctx.fill();
+
+      ctx.font = '600 18px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.direction = 'ltr';
+      ctx.fillStyle = accent;
+      ctx.fillText(placeholderLabel, x + w / 2, y + h * 0.56);
+    }
+
+    ctx.restore();
+  }
+
+  function drawEngineeringBackground(t, accent) {
+    const grad = ctx.createRadialGradient(W * 0.65, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
+    grad.addColorStop(0, '#0E1726');
+    grad.addColorStop(1, '#05070C');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const halo = ctx.createRadialGradient(640 + Math.sin(t) * 60, 320, 20, 640, 320, 440);
+    halo.addColorStop(0, accent + '26');
+    halo.addColorStop(1, 'transparent');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font = '600 13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.direction = 'ltr';
+    for (let i = 0; i < rainCols.length; i++) {
+      const c = rainCols[i];
+      const yBase = ((t * c.speed + c.offset) % (H + 140)) - 70;
+      ctx.fillStyle = i % 3 === 0 ? accent + '26' : 'rgba(148,163,184,0.11)';
+      ctx.fillText(c.token, c.x, yBase);
+      ctx.fillStyle = 'rgba(148,163,184,0.05)';
+      ctx.fillText('01', c.x, yBase - 24);
+    }
+
+    const horizon = 535;
+    ctx.strokeStyle = 'rgba(56,189,248,0.09)';
+    ctx.lineWidth = 1;
+    for (let i = -8; i <= 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + i * 78, horizon);
+      ctx.lineTo(W / 2 + i * 210, H);
+      ctx.stroke();
+    }
+    const scroll = (t * 48) % 36;
+    for (let y = horizon + scroll; y < H; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    ctx.strokeStyle = accent + '1C';
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const px = (p.x + t * p.vx + W * 4) % W;
+      const py = (p.y + t * p.vy + H * 4) % H;
+      ctx.fillStyle = i % 2 ? accent + '55' : 'rgba(226,232,240,0.25)';
+      ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+      for (let j = i + 1; j < particles.length; j += 3) {
+        const q = particles[j];
+        const qx = (q.x + t * q.vx + W * 4) % W;
+        const qy = (q.y + t * q.vy + H * 4) % H;
+        const dx = px - qx, dy = py - qy;
+        if (dx * dx + dy * dy < 15500) {
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
+        }
+      }
+    }
+
+    ctx.strokeStyle = accent + '78';
+    ctx.lineWidth = 2;
+    const m = 28, L = 24;
+    ctx.beginPath();
+    ctx.moveTo(m, m + L); ctx.lineTo(m, m); ctx.lineTo(m + L, m);
+    ctx.moveTo(W - m - L, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + L);
+    ctx.moveTo(m, H - m - L - 8); ctx.lineTo(m, H - m - 8); ctx.lineTo(m + L, H - m - 8);
+    ctx.moveTo(W - m - L, H - m - 8); ctx.lineTo(W - m, H - m - 8); ctx.lineTo(W - m, H - m - L - 8);
+    ctx.stroke();
+
+    ctx.font = '700 16px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.direction = 'ltr';
+    ctx.fillStyle = '#F5B942';
+    ctx.fillText('THE CODEFATHER', 54, 58);
+  }
+
+  function drawBookObject(book, img, x, y, w, h, tiltAngle, localT) {
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    const sway = Math.sin(localT * 2.5) * 0.045 + tiltAngle;
+    const squash = 1 - Math.abs(Math.sin(localT * 1.9)) * 0.06;
+    ctx.rotate(sway);
+    ctx.scale(squash, 1);
+
+    ctx.fillStyle = book.color + '26';
+    ctx.beginPath();
+    ctx.ellipse(0, h / 2 + 24, w * 0.44, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#CBD5E1';
+    roundRectPath(-w / 2 - 11, -h / 2 + 6, 14, h - 12, 4);
+    ctx.fill();
+
+    ctx.fillStyle = book.dark;
+    ctx.strokeStyle = book.color;
+    ctx.lineWidth = 3;
+    roundRectPath(-w / 2, -h / 2, w, h, 12);
+    ctx.fill();
+
+    ctx.save();
+    roundRectPath(-w / 2, -h / 2, w, h, 12);
+    ctx.clip();
+
+    if (img) {
+      ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    } else {
+      if (book.chess) {
+        const cs = 38;
+        for (let r = 0; r < Math.ceil(h / cs); r++) {
+          for (let c = 0; c < Math.ceil(w / cs); c++) {
+            if ((r + c) % 2 === 0) {
+              ctx.fillStyle = 'rgba(245,185,66,0.12)';
+              ctx.fillRect(-w / 2 + c * cs, -h / 2 + r * cs, cs, cs);
+            }
+          }
+        }
+      }
+      ctx.font = '700 13px "IBM Plex Mono", monospace';
+      ctx.fillStyle = book.color;
+      ctx.textAlign = 'left';
+      ctx.direction = 'ltr';
+      ctx.fillText(`${book.num} / 08`, -w / 2 + 20, -h / 2 + 34);
+
+      if (book.stickers) {
+        const chips = ['BUG FREE', 'AI READY', 'CODE++', 'كمل يا بطل'];
+        chips.forEach((lbl, idx) => {
+          const cx = -w / 2 + 32 + (idx % 2) * 124;
+          const cy = -44 + Math.floor(idx / 2) * 62;
+          ctx.fillStyle = idx % 2 ? 'rgba(245,185,66,0.28)' : 'rgba(255,255,255,0.16)';
+          ctx.strokeStyle = idx % 2 ? '#F5B942' : 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.5;
+          roundRectPath(cx, cy, 108, 44, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.font = '800 15px "Cairo", sans-serif';
+          ctx.fillText(lbl, cx + 54, cy + 28);
+        });
+      } else {
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 30px "Cairo", sans-serif';
+        ctx.fillText(book.title.split('(')[0].trim(), 0, -4);
+        ctx.fillStyle = book.color;
+        ctx.font = '700 15px "IBM Plex Mono", monospace';
+        ctx.fillText(book.tag, 0, 36);
+      }
+      ctx.textAlign = 'center';
+      ctx.direction = 'ltr';
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.68)';
+      ctx.fillText('KAMALELMARAKBY.COM', 0, h / 2 - 22);
+    }
+
+    const sweepPos = -w + ((localT * 260) % (w * 2.8));
+    const gloss = ctx.createLinearGradient(sweepPos, -h / 2, sweepPos + 110, h / 2);
+    gloss.addColorStop(0, 'transparent');
+    gloss.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+    gloss.addColorStop(1, 'transparent');
+    ctx.fillStyle = gloss;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+
+    ctx.restore();
+    roundRectPath(-w / 2, -h / 2, w, h, 12);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderAtTime(t) {
+    if (t < INTRO_END) {
+      // 00 - 03s: Intro
+      const localT = t;
+      const enter = easeOutCubic(clamp01(localT / 0.45));
+      const exit = clamp01((INTRO_END - localT) / 0.28);
+      drawEngineeringBackground(t, '#38BDF8');
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+      const lift = (1 - enter) * 28;
+      ctx.textAlign = 'center';
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 22px "IBM Plex Mono", monospace';
+      const codeTxt = '> init_term2("kamal_elmarakby");';
+      ctx.fillText(codeTxt.slice(0, Math.floor(codeTxt.length * clamp01(localT / 0.7))), W / 2, 255 + lift);
+
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#F4F8FC';
+      ctx.font = '900 68px "Cairo", sans-serif';
+      ctx.fillText('بكادج الترم التاني', W / 2, 358 + lift);
+
+      ctx.fillStyle = '#FFD670';
+      ctx.font = '800 36px "Cairo", sans-serif';
+      const sub = 'مستر كمال المراكبي — برمجة';
+      ctx.fillText(sub.slice(0, Math.floor(sub.length * clamp01((localT - 0.35) / 1.0))), W / 2, 430 + lift);
+      ctx.restore();
+
+    } else if (t < BOOKS_END) {
+      // 03 - 27s: 8 Books (3s each)
+      const bIdx = Math.min(7, Math.floor((t - INTRO_END) / BOOK_DUR));
+      const localT = (t - INTRO_END) - bIdx * BOOK_DUR;
+      const book = BOOKS[bIdx];
+      const enter = easeOutCubic(clamp01(localT / 0.42));
+      const exit = clamp01((BOOK_DUR - localT) / 0.26);
+
+      drawEngineeringBackground(t, book.color);
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+
+      const slide = easeOutBack(clamp01(localT / 0.55));
+      drawBookObject(book, loadedImgs[bIdx], 875 + (1 - slide) * 140, 152 + Math.sin(localT * 2.4) * 10, 290, 405, (1 - slide) * 0.16, localT);
+
+      const rightEdge = 795, maxTextW = 700;
+      ctx.font = '700 20px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.direction = 'ltr';
+      ctx.fillStyle = book.color;
+      ctx.fillText(`BOOK ${book.num} / 08  ·  ${book.tag}`, rightEdge, 232);
+
+      const titleLines = drawWrappedRTL(book.title, rightEdge, 304, maxTextW, 64, '900 48px "Cairo", sans-serif', '#F4F8FC', clamp01((localT - 0.12) / 0.8));
+      const divY = 304 + titleLines * 64 - 22;
+      ctx.fillStyle = book.color;
+      const barW = 140 * easeOutCubic(clamp01((localT - 0.25) / 0.5));
+      ctx.fillRect(rightEdge - barW, divY, barW, 4);
+      drawWrappedRTL(book.sub, rightEdge, divY + 52, maxTextW, 44, '700 27px "Cairo", sans-serif', book.color, clamp01((localT - 0.6) / 0.95));
+      ctx.restore();
+
+    } else if (t < ALL_BOOKS_END) {
+      // 27 - 30s: All 8 books fanned out together
+      const localT = t - BOOKS_END;
+      const enter = easeOutCubic(clamp01(localT / 0.42));
+      const exit = clamp01((3.0 - localT) / 0.35);
+
+      drawEngineeringBackground(t, '#F5B942');
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+
+      const miniW = 104, miniH = 146, gap = 18;
+      const startX = (W - (BOOKS.length * miniW + (BOOKS.length - 1) * gap)) / 2;
+      BOOKS.forEach((b, i) => {
+        const p = easeOutBack(clamp01((localT - i * 0.055) / 0.45));
+        drawBookObject(b, loadedImgs[i], startX + i * (miniW + gap), 178 + (1 - p) * 75 + Math.sin(localT * 3 + i) * 5, miniW, miniH, (i % 2 ? 0.05 : -0.05), localT + i * 0.2);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#F4F8FC';
+      ctx.font = '900 48px "Cairo", sans-serif';
+      ctx.fillText('بكادج الترم التاني', W / 2, 424);
+
+      ctx.fillStyle = '#FFD670';
+      ctx.font = '800 30px "Cairo", sans-serif';
+      ctx.fillText('للمهندس كمال المراكبي — برمجة', W / 2, 472);
+
+      ctx.fillStyle = '#F5B942';
+      roundRectPath(W / 2 - 215, 502, 430, 58, 29);
+      ctx.fill();
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#05070C';
+      ctx.font = '700 26px "IBM Plex Mono", monospace';
+      ctx.fillText('KAMALELMARAKBY.COM', W / 2, 541);
+      ctx.restore();
+
+    } else {
+      // 30 - 40s (LAST FULL 10 SECONDS!): Full-screen split dual portrait finale
+      const localT = t - ALL_BOOKS_END; // 0 .. 10s
+      const fadeIn = easeOutCubic(clamp01(localT / 0.85));
+      const zoom = 1.0 + (localT / 10.0) * 0.065; // smooth cinematic Ken Burns zoom
+
+      ctx.fillStyle = '#05070C';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalAlpha = fadeIn;
+
+      // LEFT HALF (x: 0..640): marawan.jpg -> المهندس مروان
+      drawFullHalfPortrait(marawanImg, 0, 0, W / 2, H, zoom, 'marawan.jpg', '#38BDF8');
+
+      // RIGHT HALF (x: 640..1280): marawan2.jpg -> المهندس كمال المراكبي
+      drawFullHalfPortrait(marakbyImg, W / 2, 0, W / 2, H, zoom, 'marawan2.jpg', '#F5B942');
+
+      // Subtle glowing divider seam between the two portraits
+      const seam = ctx.createLinearGradient(0, 0, 0, H);
+      seam.addColorStop(0, 'rgba(245,185,66,0.0)');
+      seam.addColorStop(0.4, 'rgba(245,185,66,0.55)');
+      seam.addColorStop(0.85, 'rgba(56,189,248,0.65)');
+      seam.addColorStop(1, 'rgba(0,0,0,0.9)');
+      ctx.fillStyle = seam;
+      ctx.fillRect(W / 2 - 1.5, 0, 3, H);
+
+      // Soft cinematic shadow / dimming gradient at the bottom for crystal-clear typography
+      const bottomShadow = ctx.createLinearGradient(0, H * 0.50, 0, H);
+      bottomShadow.addColorStop(0, 'rgba(4, 6, 10, 0)');
+      bottomShadow.addColorStop(0.45, 'rgba(4, 6, 10, 0.58)');
+      bottomShadow.addColorStop(0.8, 'rgba(4, 6, 10, 0.86)');
+      bottomShadow.addColorStop(1, 'rgba(4, 6, 10, 0.96)');
+      ctx.fillStyle = bottomShadow;
+      ctx.fillRect(0, H * 0.50, W, H * 0.50);
+
+      // Gentle top edge shadow for movie framing
+      const topShadow = ctx.createLinearGradient(0, 0, 0, 110);
+      topShadow.addColorStop(0, 'rgba(4, 6, 10, 0.65)');
+      topShadow.addColorStop(1, 'rgba(4, 6, 10, 0)');
+      ctx.fillStyle = topShadow;
+      ctx.fillRect(0, 0, W, 110);
+
+      // Staggered text entrance over the bottom dimming shadow
+      const textAlpha = easeOutCubic(clamp01((localT - 0.45) / 0.85));
+      const textLift = (1 - textAlpha) * 20;
+      ctx.globalAlpha = fadeIn * textAlpha;
+
+      // Left caption: marawan.jpg -> المهندس مروان
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 40px "Cairo", sans-serif';
+      ctx.fillText('المهندس مروان', W * 0.25, 588 + textLift);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#8EEAFF';
+      ctx.font = '700 20px "IBM Plex Mono", monospace';
+      ctx.fillText('Eng. Marawan', W * 0.25, 622 + textLift);
+
+      // Right caption: marawan2.jpg -> المهندس كمال المراكبي
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 40px "Cairo", sans-serif';
+      ctx.fillText('المهندس كمال المراكبي', W * 0.75, 588 + textLift);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#FFD670';
+      ctx.font = '700 20px "IBM Plex Mono", monospace';
+      ctx.fillText('The CodeFather', W * 0.75, 622 + textLift);
+
+      // Centered bottom credit line in English
+      ctx.direction = 'ltr';
+      ctx.fillStyle = 'rgba(244, 248, 252, 0.92)';
+      ctx.font = '700 22px "IBM Plex Mono", monospace';
+      ctx.fillText('Prepared by Eng. Marawan', W / 2, 678 + textLift * 0.5);
+
+      ctx.restore();
+    }
+
+    // Bottom thin progress bar across full 40s
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(0, H - 7, W, 7);
+    const progW = W * (t / TOTAL_DUR);
+    const pGrad = ctx.createLinearGradient(W, 0, 0, 0);
+    pGrad.addColorStop(0, '#F5B942');
+    pGrad.addColorStop(0.5, '#34D399');
+    pGrad.addColorStop(1, '#38BDF8');
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(W - progW, H - 7, progW, 7);
+  }
+
+  let startTs = performance.now(), exporting = false;
+  function loop(now) {
+    if (!exporting) renderAtTime(((now - startTs) / 1000) % TOTAL_DUR);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  exportBtn.addEventListener('click', () => {
+    if (!window.MediaRecorder) { alert('استخدم Chrome أو Edge لتصدير الفيديو.'); return; }
+    if (exporting) return;
+    exporting = true;
+    exportBtn.disabled = true;
+
+    const stream = canvas.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2_800_000 });
+    const chunks = [];
+    recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'codefather-term2-16x9.webm';
+      a.click();
+      URL.revokeObjectURL(url);
+      exporting = false;
+      exportBtn.disabled = false;
+      exportBtn.textContent = 'تصدير الفيديو (16:9)';
+      startTs = performance.now();
+    };
+
+    const recStart = performance.now();
+    recorder.start();
+    function recStep(now) {
+      const elapsed = (now - recStart) / 1000;
+      if (elapsed >= TOTAL_DUR) { renderAtTime(TOTAL_DUR - 0.01); recorder.stop(); return; }
+      renderAtTime(elapsed);
+      exportBtn.textContent = `جاري التصدير ${Math.round((elapsed / TOTAL_DUR) * 100)}%`;
+      requestAnimationFrame(recStep);
+    }
+    requestAnimationFrame(recStep);
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const fullCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    try { await navigator.clipboard.writeText(fullCode); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = fullCode; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    copyBtn.textContent = 'تم نسخ الكود ✓';
+    setTimeout(() => { copyBtn.textContent = 'نسخ الكود'; }, 2200);
+  });
+})();
+</script>
+
+</body></html>
