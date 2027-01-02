@@ -254,7 +254,7 @@ canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
   <div class="controls-wrap">
     <div class="timeline-row">
       <input id="timeSlider" type="range" min="0" max="71.00" step="0.05" value="0" aria-label="شريط الوقت">
-      <span id="timeLabel" class="time-label">00:04 / 01:11</span>
+      <span id="timeLabel" class="time-label">00:02 / 01:11</span>
     </div>
 
     <div id="sceneStrip" class="scene-strip"><button type="button" class="chip-btn active">البداية</button><button type="button" class="chip-btn">كتاب 1 ↻</button><button type="button" class="chip-btn">كتاب 2 ↻</button><button type="button" class="chip-btn">كتاب 3 ↻</button><button type="button" class="chip-btn">كتاب 4 ↻</button><button type="button" class="chip-btn">كتاب 5 ↻</button><button type="button" class="chip-btn">كتاب 6 ↻</button><button type="button" class="chip-btn">كتاب 7 ↻</button><button type="button" class="chip-btn">تفكيك الاستيكرات</button><button type="button" class="chip-btn">كود الشامل ↻</button><button type="button" class="chip-btn">الباقة كاملة</button><button type="button" class="chip-btn">الخاتمة</button></div>
@@ -269,10 +269,10 @@ canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
     </div>
 
     <p class="hint">
-      الوش: <code>book1.jpg</code>..<code>book8.jpg</code> |
-      الظهر: <code>book1_back.jpg</code>..<code>book8_back.jpg</code> |
-      الملصقات: <code>sticker1.png</code>..<code>sticker15.png</code> |
-      الكود: <code>code_front.jpg</code> + <code>code_back.jpg</code> |
+      الوش: <code>book1.jpg</code>..<code>book7.jpg</code> + <code>book8_stickers_sheet.jpg</code> |
+      الظهر: <code>book1_back.jpg</code>..<code>book7_back.jpg</code> |
+      الملصقات: <code>sticker_01.jpg</code>..<code>sticker_15.jpg</code> |
+      الكود: <code>code_front_HD.jpg</code> + <code>code_back_HD.jpg</code> |
       الخاتمة: <code>marwan.jpg</code> + <code>marwan1.jpg</code>
     </p>
   </div>
@@ -390,7 +390,7 @@ canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
       backPoints: ['15 استيكر مستقل', 'عرض كامل بالعرض', 'للابتوب والكشكول'],
       frontPoints: ['واجهة أمامية بالعرض', '15 ملصق متنوع', 'عبارات وميمز المبرمجين'],
       accent: '#FB7185', jewel: '#E8BE6D', deep: '#211019', stickers: true,
-      files: ['book8.jpg'], backFiles: []
+      files: ['book8_stickers_sheet.jpg', 'book8.jpg'], backFiles: []
     }
   ];
 
@@ -459,13 +459,19 @@ canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
     loadAny(b.files, (im) => { loadedImgs[i] = im; });
     loadAny(b.backFiles, (im) => { loadedBackImgs[i] = im; });
   });
+  const STICKER_FILES = [
+    'sticker_01.jpg', 'sticker_02.jpg', 'sticker_03.jpg', 'sticker_04.jpg', 'sticker_05.jpg',
+    'sticker_06.jpg', 'sticker_07.jpg', 'sticker_08.jpg', 'sticker_09.jpg', 'sticker_10.jpg',
+    'sticker_11.jpg', 'sticker_12.jpg', 'sticker_13.jpg', 'sticker_14.jpg', 'sticker_15.jpg'
+  ];
   for (let i = 0; i < 15; i++) {
     const idx = i;
-    loadAny([`sticker${i + 1}.png`, `sticker${i + 1}.jpg`, `sticker${i + 1}.webp`], (im) => { loadedStickers[idx] = im; });
+    const pad2 = String(i + 1).padStart(2, '0');
+    loadAny([STICKER_FILES[i], `sticker_${pad2}.png`, `sticker${i + 1}.jpg`, `sticker${i + 1}.png`, `sticker${i + 1}.webp`], (im) => { loadedStickers[idx] = im; });
   }
   let codeFrontImg = null, codeBackImg = null;
-  loadAny(['code_front.jpg', 'code_front.png', 'exam_code_front.jpg', 'exam_code.jpg'], (im) => { codeFrontImg = im; });
-  loadAny(['code_back.jpg', 'code_back.png', 'exam_code_back.jpg'], (im) => { codeBackImg = im; });
+  loadAny(['code_front_HD.jpg', 'code_front.jpg', 'code_front.png', 'exam_code_front.jpg', 'exam_code.jpg'], (im) => { codeFrontImg = im; });
+  loadAny(['code_back_HD.jpg', 'code_back.jpg', 'code_back.png', 'exam_code_back.jpg'], (im) => { codeBackImg = im; });
   let marawanImg = null, marakbyImg = null;
   loadAny(['marwan.jpg', 'marawan.jpg', 'marwan.jpeg', 'marwan.png'], (im) => { marawanImg = im; });
   loadAny(['marwan1.jpg', 'marawan2.jpg', 'marwan2.jpg', 'marwan1.jpeg', 'marwan1.png'], (im) => { marakbyImg = im; });
@@ -483,10 +489,12 @@ canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
         else if ((n.includes('code') || n.includes('exam')) && n.includes('back')) codeBackImg = im;
         else if (n.includes('code') || n.includes('exam') || n.includes('scratch')) codeFrontImg = im;
         else {
-          const stMatch = n.match(/sticker\s*(1[0-5]|[1-9])\b/);
+          const stMatch = n.match(/sticker[_\-\s]*0?(1[0-5]|[1-9])\b/);
+          const isSheet = n.includes('stickers_sheet') || n.includes('book8_stickers');
           const backMatch = n.match(/book\s*([1-8]?)[_\-\s]*back/);
           const frontMatch = n.match(/book\s*([1-8]?)\./);
-          if (stMatch) loadedStickers[Number(stMatch[1]) - 1] = im;
+          if (isSheet) loadedImgs[7] = im;
+          else if (stMatch) loadedStickers[Number(stMatch[1]) - 1] = im;
           else if (backMatch) loadedBackImgs[backMatch[1] ? Number(backMatch[1]) - 1 : 0] = im;
           else if (frontMatch) loadedImgs[frontMatch[1] ? Number(frontMatch[1]) - 1 : 0] = im;
         }
