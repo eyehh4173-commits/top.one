@@ -98,17 +98,17 @@ document.addEventListener('click',function(event){
 })();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بكادج الترم التاني — م. كمال المراكبي | Cinematic Edition</title>
+<title>بكادج الترم التاني — The CodeFather | Signature Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   min-height: 100%;
-  background: #020306;
-  color: #F8FAFC;
+  background: #060508;
+  color: #F6F1E7;
   font-family: 'Cairo', system-ui, sans-serif;
   display: flex;
   flex-direction: column;
@@ -117,42 +117,83 @@ html, body {
   padding: 20px 14px;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(245, 185, 66, 0.08), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.08), transparent 45%);
+    radial-gradient(ellipse at 50% 0%, rgba(217, 174, 96, 0.14), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(16, 120, 108, 0.10), transparent 45%),
+    radial-gradient(ellipse at 90% 85%, rgba(159, 18, 57, 0.12), transparent 45%);
 }
 
 .video-shell {
   width: 100%;
   max-width: 1140px;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(245, 185, 66, 0.3);
+  border: 1px solid rgba(217, 174, 96, 0.35);
   box-shadow:
-    0 32px 110px rgba(0, 0, 0, 0.95),
-    0 0 60px rgba(0, 229, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  background: #03050A;
+    0 36px 120px rgba(0, 0, 0, 0.92),
+    0 0 80px rgba(217, 174, 96, 0.10),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: #08070B;
 }
 
-canvas#stage { display: block; width: 100%; height: 100%; }
+canvas#stage { display: block; width: 100%; height: 100%; cursor: pointer; }
 
-.action-bar {
+.controls-wrap {
+  width: 100%;
+  max-width: 1140px;
   margin-top: 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 11px;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  background: rgba(18, 15, 22, 0.72);
+  border: 1px solid rgba(217, 174, 96, 0.18);
+  border-radius: 14px;
+  padding: 14px 18px;
+  backdrop-filter: blur(12px);
 }
+
+.timeline-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr;
+}
+.timeline-row input[type="range"] { flex: 1; accent-color: #D9AE60; cursor: pointer; height: 6px; }
+.time-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D9C9A8; min-width: 98px; text-align: center; }
+
+.scene-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+
+.chip-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: #B8AE9B;
+  border: 1px solid rgba(217, 174, 96, 0.18);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.chip-btn:hover { color: #FFF8EB; border-color: #D9AE60; }
+.chip-btn.active {
+  background: linear-gradient(135deg, rgba(217, 174, 96, 0.28), rgba(217, 174, 96, 0.12));
+  color: #FFE6B0;
+  border-color: #D9AE60;
+}
+
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
 .btn {
   appearance: none;
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 11px 26px;
+  padding: 10px 22px;
   font-family: 'Cairo', sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -161,18 +202,47 @@ canvas#stage { display: block; width: 100%; height: 100%; }
 .btn:disabled { opacity: 0.65; cursor: wait; }
 
 .btn-export {
-  background: linear-gradient(135deg, #E5A024 0%, #FFD76B 50%, #F5B942 100%);
-  color: #05070C;
-  box-shadow: 0 8px 28px rgba(245, 185, 66, 0.32);
+  background: linear-gradient(135deg, #B88635 0%, #F3D084 52%, #C99846 100%);
+  color: #0D0A07;
+  box-shadow: 0 8px 28px rgba(217, 174, 96, 0.30);
 }
-.btn-export:hover:not(:disabled) { box-shadow: 0 12px 36px rgba(245, 185, 66, 0.52); }
+.btn-export:hover:not(:disabled) { box-shadow: 0 12px 36px rgba(217, 174, 96, 0.50); }
 
-.btn-copy {
-  background: #0D1422;
-  color: #7CEBFF;
-  border-color: rgba(0, 229, 255, 0.38);
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: #E8DCC4;
+  border-color: rgba(217, 174, 96, 0.30);
 }
-.btn-copy:hover { background: #142036; border-color: #00E5FF; }
+.btn-ghost:hover { background: rgba(217, 174, 96, 0.12); border-color: #D9AE60; }
+
+.btn-play {
+  background: rgba(217, 174, 96, 0.14);
+  color: #FFE6B0;
+  border-color: rgba(217, 174, 96, 0.45);
+}
+.btn-play:hover { background: rgba(217, 174, 96, 0.24); }
+
+.hint { font-size: 11.5px; color: #9A9080; text-align: center; line-height: 1.75; }
+.hint code { color: #E5CFA0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #17131B;
+  color: #FFF4DC;
+  border: 1px solid #D9AE60;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 50;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -181,40 +251,191 @@ canvas#stage { display: block; width: 100%; height: 100%; }
     <canvas id="stage" width="1280" height="720"></canvas>
   </div>
 
-  <div class="action-bar">
-    <button id="exportBtn" class="btn btn-export" type="button">تصدير الفيديو (16:9)</button>
-    <button id="copyBtn" class="btn btn-copy" type="button">نسخ الكود</button>
+  <div class="controls-wrap">
+    <div class="timeline-row">
+      <input id="timeSlider" type="range" min="0" max="71.00" step="0.05" value="0" aria-label="شريط الوقت">
+      <span id="timeLabel" class="time-label">00:04 / 01:11</span>
+    </div>
+
+    <div id="sceneStrip" class="scene-strip"><button type="button" class="chip-btn active">البداية</button><button type="button" class="chip-btn">كتاب 1 ↻</button><button type="button" class="chip-btn">كتاب 2 ↻</button><button type="button" class="chip-btn">كتاب 3 ↻</button><button type="button" class="chip-btn">كتاب 4 ↻</button><button type="button" class="chip-btn">كتاب 5 ↻</button><button type="button" class="chip-btn">كتاب 6 ↻</button><button type="button" class="chip-btn">كتاب 7 ↻</button><button type="button" class="chip-btn">تفكيك الاستيكرات</button><button type="button" class="chip-btn">كود الشامل ↻</button><button type="button" class="chip-btn">الباقة كاملة</button><button type="button" class="chip-btn">الخاتمة</button></div>
+
+    <div class="action-bar">
+      <button id="togglePlayBtn" class="btn btn-play" type="button">إيقاف مؤقت</button>
+      <button id="restartBtn" class="btn btn-ghost" type="button">إعادة ↻</button>
+      <button id="exportBtn" class="btn btn-export" type="button">تصدير الفيديو (16:9)</button>
+      <label class="btn btn-ghost" for="imgPicker">تحميل الصور محلياً</label>
+      <input id="imgPicker" type="file" accept="image/*" multiple="" hidden="">
+      <button id="copyBtn" class="btn btn-ghost" type="button">نسخ الكود</button>
+    </div>
+
+    <p class="hint">
+      الوش: <code>book1.jpg</code>..<code>book8.jpg</code> |
+      الظهر: <code>book1_back.jpg</code>..<code>book8_back.jpg</code> |
+      الملصقات: <code>sticker1.png</code>..<code>sticker15.png</code> |
+      الكود: <code>code_front.jpg</code> + <code>code_back.jpg</code> |
+      الخاتمة: <code>marwan.jpg</code> + <code>marwan1.jpg</code>
+    </p>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   const W = 1280, H = 720;
-  // Timeline (40s total):
-  // 00 - 03s : Cinematic Keynote Intro
-  // 03 - 27s : 8 Books (3s each) with shockwaves, HUD radar, dynamic themes
-  // 27 - 30s : All 8 Books Together Finale
-  // 30 - 40s : Full-screen Split Portrait Finale (marwan.jpg LEFT | marwan1.jpg RIGHT)
-  const INTRO_END = 3.0;
-  const BOOK_DUR = 3.0;
-  const BOOKS_END = INTRO_END + 8 * BOOK_DUR; // 27s
-  const ALL_BOOKS_END = BOOKS_END + 3.0;      // 30s
-  const TOTAL_DUR = ALL_BOOKS_END + 10.0;     // 40s
 
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false });
   const exportBtn = document.getElementById('exportBtn');
   const copyBtn = document.getElementById('copyBtn');
+  const togglePlayBtn = document.getElementById('togglePlayBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const timeSlider = document.getElementById('timeSlider');
+  const timeLabel = document.getElementById('timeLabel');
+  const sceneStrip = document.getElementById('sceneStrip');
+  const imgPicker = document.getElementById('imgPicker');
+  const toastEl = document.getElementById('toast');
 
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  // Exact metadata matched to the real back-cover photos uploaded by the user!
   const BOOKS = [
-    { num: '01', tag: 'CORE',     title: 'كتاب الشرح (الجزء الثاني)',   sub: 'البرمجة والذكاء الاصطناعي | The CodeFather', color: '#00E5FF', alt: '#FFD166', dark: '#061A2B', file: 'book1.jpg' },
-    { num: '02', tag: 'PRACTICE', title: 'كتاب التدريبات (الجزء الثاني)', sub: 'شبيه المراكبي / البرمجة والذكاء الاصطناعي', color: '#FFB703', alt: '#00E5FF', dark: '#241806', file: 'book2.jpg' },
-    { num: '03', tag: 'CAMP 01',  title: 'معسكر الكنز (الترم الأول)',     sub: 'معسكر البرمجة | KAMALELMARAKBY.COM',         color: '#00F5A0', alt: '#00D9F5', dark: '#05221B', file: 'book3.jpg' },
-    { num: '04', tag: 'CHESS',    title: 'معسكر البرمجة',                 sub: 'البرمجة يعني كمال المراكبي (غلاف الشطرنج)',  color: '#FF4D6D', alt: '#FFD166', dark: '#260812', file: 'book4.jpg', chess: true },
-    { num: '05', tag: 'EXAMS',    title: 'لو راجل حل',                    sub: 'امتحانات شاملة على المنهج بالكامل',          color: '#A78BFA', alt: '#00E5FF', dark: '#161133', file: 'book5.jpg' },
-    { num: '06', tag: 'SUMMARY',  title: 'خليك أنت المراكبي',             sub: 'لخص بإيدك (دفتر التلخيص)',                   color: '#00F5D4', alt: '#F5B942', dark: '#062624', file: 'book6.jpg' },
-    { num: '07', tag: 'NOTES',    title: 'نوت بوك البرمجة',               sub: 'إنا لا نضيع أجر من أحسن عملا',               color: '#FFD166', alt: '#00E5FF', dark: '#261C07', file: 'book7.jpg' },
-    { num: '08', tag: 'STICKERS', title: 'ورقة الملصقات (Stickers)',      sub: 'عبارات تحفيزية وميمز المبرمجين',             color: '#FB7185', alt: '#FFD166', dark: '#290E18', file: 'book8.jpg', stickers: true },
+    {
+      num: '01', tag: 'CORE EDITION', englishMotto: 'THE FOUNDATION',
+      title: 'كتاب الشرح (الجزء الثاني)',
+      sub: 'البرمجة والذكاء الاصطناعي · The CodeFather',
+      backSub: 'إنا لا نضيع أجر من أحسن عملا — سفينة المراكبي + QR Code',
+      backTitle: 'إنا لا نضيع أجر من أحسن عملا',
+      backPoints: ['إنا لا نضيع أجر من أحسن عملا', 'The Code Father — 2 بكالوريا', 'QR Code · KAMALELMARAKBY.COM'],
+      frontPoints: ['شرح شامل للمنهج', 'الصف الثاني بكالوريا', 'تطبيقات AI عملية'],
+      accent: '#E11D48', jewel: '#D9AE60', deep: '#1B0C11',
+      files: ['book1.jpg'], backFiles: ['book1_back.jpg']
+    },
+    {
+      num: '02', tag: 'PRACTICE', englishMotto: 'THINK LIKE HIM',
+      title: 'كتاب التدريبات (الجزء الثاني)',
+      sub: 'شبيه المراكبي · البرمجة والذكاء الاصطناعي',
+      backSub: 'هتتعلم تحل بدماغ المراكبي — Programming & AI',
+      backTitle: 'هتتعلم تحل بدماغ المراكبي',
+      backPoints: ['هتتعلم تحل بدماغ المراكبي', 'Programming and Artificial Intelligence', 'إنا لا نضيع أجر من أحسن عملا'],
+      frontPoints: ['تدريبات شاملة ومتنوعة', 'محاكاة أفكار الامتحان', 'مراجعة تطبيقية مركّزة'],
+      accent: '#F97316', jewel: '#10B981', deep: '#0E1915',
+      files: ['book2.jpg'], backFiles: ['book2_back.jpg']
+    },
+    {
+      num: '03', tag: 'CAMP 01', englishMotto: 'DESIGN THINKING',
+      title: 'معسكر الكنز (الترم الأول)',
+      sub: 'معسكر البرمجة · KAMALELMARAKBY.COM',
+      backSub: 'التفكير التصميمي (Design Thinking) · اختبار A/B',
+      backTitle: 'محتوى معسكر الكنز',
+      backPoints: ['التفكير التصميمي (Design Thinking)', 'اختبار A/B', 'معسكر البرمجة — الترم الأول'],
+      frontPoints: ['خريطة الترم الأول', 'ملخص مركز للمراجعة', 'أسلوب عملي شيّق'],
+      accent: '#34D399', jewel: '#D9AE60', deep: '#0B1D17',
+      files: ['book3.jpg'], backFiles: ['book3_back.jpg']
+    },
+    {
+      num: '04', tag: 'GRANDMASTER', englishMotto: 'PROGRAMMING CAMP',
+      title: 'معسكر البرمجة',
+      sub: 'البرمجة يعني كمال المراكبي · غلاف الشطرنج',
+      backSub: 'معسكر البرمجة — The CodeFather · المهندس كمال المراكبي',
+      backTitle: 'معسكر البرمجة',
+      backPoints: ['معسكر البرمجة — The CodeFather', 'المهندس كمال المراكبي', 'البرمجة يعني كمال المراكبي'],
+      frontPoints: ['تفكير منطقي وشطرنجي', 'تحديات برمجية ذكية', 'تحليل وحل المشكلات'],
+      accent: '#F43F5E', jewel: '#E8BE6D', deep: '#240B12', chess: true,
+      files: ['book4.jpg'], backFiles: ['book4_back.jpg']
+    },
+    {
+      num: '05', tag: 'MASTER EXAMS', englishMotto: 'FIGHT FOR IT',
+      title: 'لو راجل حل',
+      sub: 'امتحانات شاملة على المنهج بالكامل',
+      backSub: 'إنا لا نضيع أجر من أحسن عملا — البرمجة يعني كمال المراكبي',
+      backTitle: 'روح التحدي والاجتهاد',
+      backPoints: ['إن لا نضيع أجر من أحسن عملا', 'البرمجة يعني كمال المراكبي', 'KAMALELMARAKBY.COM'],
+      frontPoints: ['امتحانات شاملة كاملة', 'قياس دقيق لمستواك', 'أفكار مستويات عليا'],
+      accent: '#D9F99D', jewel: '#F59E0B', deep: '#171C0B',
+      files: ['book5.jpg'], backFiles: ['book5_back.jpg']
+    },
+    {
+      num: '06', tag: 'HUMAN x AI', englishMotto: 'AI EVOLUTION',
+      title: 'خليك أنت المراكبي',
+      sub: 'لخص بإيدك · دفتر التلخيص',
+      backSub: 'خليك أنت المراكبي — Human × Machine · AI Evolution',
+      backTitle: 'خليك أنت المراكبي',
+      backPoints: ['خليك أنت المراكبي', 'Human × Machine · AI Evolution', 'المهندس كمال المراكبي'],
+      frontPoints: ['لخص المنهج بإيدك', 'ربط الأفكار والمخططات', 'أقوى طريقة للتثبيت'],
+      accent: '#BE123C', jewel: '#E5E7EB', deep: '#1F0C12',
+      files: ['book6.jpg'], backFiles: ['book6_back.jpg']
+    },
+    {
+      num: '07', tag: 'SIGNATURE NOTES', englishMotto: 'PURE HEART',
+      title: 'نوت بوك البرمجة',
+      sub: 'إنا لا نضيع أجر من أحسن عملا',
+      backSub: 'سليم القلب يؤتمن حتى في عداوته — Eng. Kamal El-Marakby',
+      backTitle: 'سليم القلب يؤتمن',
+      backPoints: ['سليم القلب يؤتمن حتى في عداوته', 'Pure heart can be trusted', 'KAMALELMARAKBY.COM'],
+      frontPoints: ['صفحات عالية الجودة', 'مناسب للأكواد والملاحظات', 'تصميم هادئ وراقي'],
+      accent: '#D9AE60', jewel: '#94A3B8', deep: '#181512',
+      files: ['book7.jpg'], backFiles: ['book7_back.jpg']
+    },
+    {
+      num: '08', tag: 'COLLECTOR PACK', englishMotto: '15 STICKERS',
+      title: 'ورقة الملصقات (Stickers)',
+      sub: 'ورقة بالعرض تتفكك إلى 15 ملصق مستقل للابتوب والدفتر',
+      backSub: '15 استيكر مستقل بالعرض — طباعة لامعة وجاهزة للاستخدام',
+      backTitle: 'تفكيك 15 ملصق',
+      backPoints: ['15 استيكر مستقل', 'عرض كامل بالعرض', 'للابتوب والكشكول'],
+      frontPoints: ['واجهة أمامية بالعرض', '15 ملصق متنوع', 'عبارات وميمز المبرمجين'],
+      accent: '#FB7185', jewel: '#E8BE6D', deep: '#211019', stickers: true,
+      files: ['book8.jpg'], backFiles: []
+    }
   ];
+
+  const STICKER_DEFS = [
+    { label: 'BUG FREE',   sub: '0 ERRORS',   bg: '#D9AE60', fg: '#0B0907', rot: -0.11 },
+    { label: 'AI READY',   sub: 'PRO MODE',   bg: '#0F766E', fg: '#FFF8EB', rot:  0.09 },
+    { label: 'CODE++',     sub: 'KEEP GOING', bg: '#1F2937', fg: '#F3D084', rot: -0.08 },
+    { label: 'كمل يا بطل', sub: 'THE BOSS',   bg: '#9F1239', fg: '#FFF8EB', rot:  0.10 },
+    { label: '404 SLEEP',  sub: 'NOT FOUND',  bg: '#4C1D95', fg: '#F5F3FF', rot: -0.09 },
+    { label: 'CTRL + S',   sub: 'LIFE SAVER', bg: '#F6F1E7', fg: '#141016', rot:  0.07 },
+    { label: 'IT WORKS!',  sub: 'SOMEHOW',    bg: '#047857', fg: '#FFF8EB', rot: -0.10 },
+    { label: 'PRO CODER',  sub: 'LEVEL 99',   bg: '#B45309', fg: '#FFFBEB', rot:  0.08 },
+    { label: 'المراكبي',    sub: 'CODEFATHER', bg: '#111827', fg: '#D9AE60', rot: -0.06 },
+    { label: 'DEBUGGER',   sub: 'PRO FIX',    bg: '#0284C7', fg: '#F8FAFC', rot:  0.10 },
+    { label: 'COFFEE()',   sub: 'NEEDED',     bg: '#78350F', fg: '#FDE68A', rot: -0.08 },
+    { label: 'GIT PUSH',   sub: 'DEPLOYED',   bg: '#15803D', fg: '#FFFFFF', rot:  0.09 },
+    { label: 'FULL MARK',  sub: '100% READY', bg: '#BE123C', fg: '#FFF8EB', rot: -0.07 },
+    { label: 'NO PANIC',   sub: 'STAY CALM',  bg: '#334155', fg: '#38BDF8', rot:  0.08 },
+    { label: 'THINK BIG',  sub: 'TERM 02',    bg: '#CA8A04', fg: '#0B0907', rot: -0.10 }
+  ];
+
+  // Extended 78s timeline
+  const SCENES = [
+    { id: 'intro',    label: 'البداية',         dur: 4.5 },
+    { id: 'book1',    label: 'كتاب 1 ↻',        dur: 6.0, bookIdx: 0 },
+    { id: 'book2',    label: 'كتاب 2 ↻',        dur: 6.0, bookIdx: 1 },
+    { id: 'book3',    label: 'كتاب 3 ↻',        dur: 6.0, bookIdx: 2 },
+    { id: 'book4',    label: 'كتاب 4 ↻',        dur: 6.0, bookIdx: 3 },
+    { id: 'book5',    label: 'كتاب 5 ↻',        dur: 6.0, bookIdx: 4 },
+    { id: 'book6',    label: 'كتاب 6 ↻',        dur: 6.0, bookIdx: 5 },
+    { id: 'book7',    label: 'كتاب 7 ↻',        dur: 6.0, bookIdx: 6 },
+    { id: 'stickers', label: 'تفكيك الاستيكرات', dur: 6.5, bookIdx: 7 },
+    { id: 'code',     label: 'كود الشامل ↻',    dur: 8.0 },
+    { id: 'allbooks', label: 'الباقة كاملة',    dur: 5.0 },
+    { id: 'finale',   label: 'الخاتمة',         dur: 5.0 }
+  ];
+
+  let cumT = 0;
+  SCENES.forEach(s => { s.start = cumT; cumT += s.dur; s.end = cumT; });
+  const TOTAL_DUR = cumT;
+  timeSlider.max = TOTAL_DUR.toFixed(2);
+  const fmtTime = (sec) => {
+    const v = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
+  };
 
   function loadAny(names, onLoad) {
     const candidates = [];
@@ -231,49 +452,107 @@ canvas#stage { display: block; width: 100%; height: 100%; }
   }
 
   const loadedImgs = new Array(BOOKS.length).fill(null);
-  BOOKS.forEach((b, i) => loadAny([b.file], (im) => { loadedImgs[i] = im; }));
+  const loadedBackImgs = new Array(BOOKS.length).fill(null);
+  const loadedStickers = new Array(15).fill(null);
 
-  let marawanImg = null; // LEFT: marwan.jpg
-  let marakbyImg = null; // RIGHT: marwan1.jpg
+  BOOKS.forEach((b, i) => {
+    loadAny(b.files, (im) => { loadedImgs[i] = im; });
+    loadAny(b.backFiles, (im) => { loadedBackImgs[i] = im; });
+  });
+  for (let i = 0; i < 15; i++) {
+    const idx = i;
+    loadAny([`sticker${i + 1}.png`, `sticker${i + 1}.jpg`, `sticker${i + 1}.webp`], (im) => { loadedStickers[idx] = im; });
+  }
+  let codeFrontImg = null, codeBackImg = null;
+  loadAny(['code_front.jpg', 'code_front.png', 'exam_code_front.jpg', 'exam_code.jpg'], (im) => { codeFrontImg = im; });
+  loadAny(['code_back.jpg', 'code_back.png', 'exam_code_back.jpg'], (im) => { codeBackImg = im; });
+  let marawanImg = null, marakbyImg = null;
   loadAny(['marwan.jpg', 'marawan.jpg', 'marwan.jpeg', 'marwan.png'], (im) => { marawanImg = im; });
   loadAny(['marwan1.jpg', 'marawan2.jpg', 'marwan2.jpg', 'marwan1.jpeg', 'marwan1.png'], (im) => { marakbyImg = im; });
 
-  // Deterministic luxury particle field + floating bokeh embers
-  const particles = Array.from({ length: 58 }, (_, i) => ({
-    x: (i * 223) % W,
-    y: (i * 139) % H,
-    vx: ((i % 7) - 3) * 11 + (i % 2 ? 7 : -7),
-    vy: -14 - (i % 5) * 9,
-    r: 1.2 + (i % 4) * 0.9,
-    alpha: 0.25 + (i % 5) * 0.14,
+  imgPicker.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    let loaded = 0;
+    files.forEach(file => {
+      const n = file.name.toLowerCase();
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        if (/^marwan1\b/.test(n)) marakbyImg = im;
+        else if (/^marwan\b|^marawan\b/.test(n)) marawanImg = im;
+        else if ((n.includes('code') || n.includes('exam')) && n.includes('back')) codeBackImg = im;
+        else if (n.includes('code') || n.includes('exam') || n.includes('scratch')) codeFrontImg = im;
+        else {
+          const stMatch = n.match(/sticker\s*(1[0-5]|[1-9])\b/);
+          const backMatch = n.match(/book\s*([1-8]?)[_\-\s]*back/);
+          const frontMatch = n.match(/book\s*([1-8]?)\./);
+          if (stMatch) loadedStickers[Number(stMatch[1]) - 1] = im;
+          else if (backMatch) loadedBackImgs[backMatch[1] ? Number(backMatch[1]) - 1 : 0] = im;
+          else if (frontMatch) loadedImgs[frontMatch[1] ? Number(frontMatch[1]) - 1 : 0] = im;
+        }
+      };
+      im.src = url;
+      loaded++;
+    });
+    if (loaded > 0) showToast(`تم تحميل ${loaded} صورة للمعاينة الفورية`);
+  });
+
+  const sceneButtons = SCENES.map((s) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip-btn';
+    btn.textContent = s.label;
+    btn.addEventListener('click', () => {
+      currentTime = s.start + 0.02;
+      renderAtTime(currentTime);
+      syncTimelineUI(currentTime);
+    });
+    sceneStrip.appendChild(btn);
+    return btn;
+  });
+
+  const dust = Array.from({ length: 64 }, (_, i) => ({
+    x: (i * 199) % W,
+    y: (i * 149) % H,
+    vx: Math.sin(i * 1.7) * 14,
+    vy: -12 - (i % 6) * 6.5,
+    r: 1.4 + (i % 5) * 1.5,
+    blur: i % 4 === 0,
+    alpha: 0.16 + (i % 5) * 0.10
   }));
 
-  const CODE_LINES = ['const AI = true;', 'import { Code }', 'fn => master()', '01011001', 'while(learn){}', 'class Marakby', 'return 100%;', 'deploy(term2)'];
-  const rainCols = Array.from({ length: 20 }, (_, i) => ({
-    x: 34 + i * 64,
-    speed: 48 + (i * 23) % 72,
-    offset: (i * 191) % H,
-    txt: CODE_LINES[i % CODE_LINES.length],
+  const flipSparks = Array.from({ length: 30 }, (_, i) => ({
+    angle: (i / 30) * Math.PI * 2 + (i % 3) * 0.12,
+    speed: 130 + (i * 41) % 210,
+    size: 2 + (i % 3) * 1.2
   }));
 
-  const sparks = Array.from({ length: 26 }, (_, i) => ({
-    angle: (i / 26) * Math.PI * 2 + (i % 3) * 0.15,
-    speed: 140 + (i * 37) % 190,
-    size: 2 + (i % 3),
+  const scratchDust = Array.from({ length: 42 }, (_, i) => ({
+    angle: (i * 137.5 * Math.PI) / 180,
+    speed: 32 + (i % 8) * 16,
+    size: 1.8 + (i % 4) * 1.3,
+    color: i % 3 === 0 ? '#FFFBEB' : (i % 2 === 0 ? '#F3D084' : '#CBD5E1')
   }));
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOutCubic = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const easeOutQuint = (x) => 1 - Math.pow(1 - x, 5);
   const easeOutBack = (x) => {
     const c1 = 1.70158, c3 = c1 + 1;
     return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
   };
 
+  function getSceneAt(t) {
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t < SCENES[i].end || i === SCENES.length - 1) return { idx: i, scene: SCENES[i], localT: t - SCENES[i].start };
+    }
+    return { idx: 0, scene: SCENES[0], localT: 0 };
+  }
+
   function roundRectPath(x, y, w, h, r) {
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
     ctx.quadraticCurveTo(x + w, y, x + w, y + r);
     ctx.lineTo(x + w, y + h - r);
     ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
@@ -284,456 +563,570 @@ canvas#stage { display: block; width: 100%; height: 100%; }
     ctx.closePath();
   }
 
-  function drawWrappedRTL(text, rightX, startY, maxWidth, lineHeight, font, color, revealRatio = 1, showCursor = false, t = 0) {
+  function drawCenteredRTL(text, cx, y, maxW, lineH, font, color, revealRatio = 1) {
     ctx.font = font;
-    ctx.textAlign = 'right';
+    ctx.textAlign = 'center';
     ctx.direction = 'rtl';
     ctx.fillStyle = color;
-
-    const visibleCount = Math.ceil(text.length * clamp01(revealRatio));
-    const shown = text.slice(0, visibleCount);
-    const words = shown.split(' ');
+    const count = Math.ceil(text.length * clamp01(revealRatio));
+    const words = text.slice(0, count).split(' ');
     const lines = [];
-    let current = '';
-
+    let cur = '';
     for (let i = 0; i < words.length; i++) {
-      const test = current ? current + ' ' + words[i] : words[i];
-      if (ctx.measureText(test).width > maxWidth && current) {
-        lines.push(current);
-        current = words[i];
-      } else {
-        current = test;
-      }
+      const test = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+      else cur = test;
     }
-    if (current) lines.push(current);
-
-    lines.forEach((line, idx) => ctx.fillText(line, rightX, startY + idx * lineHeight));
-
-    // Terminal cursor blinking on the typing edge
-    if (showCursor && revealRatio > 0.02 && revealRatio < 0.99 && Math.floor(t * 9) % 2 === 0 && lines.length > 0) {
-      const last = lines[lines.length - 1];
-      const lw = ctx.measureText(last).width;
-      const ly = startY + (lines.length - 1) * lineHeight;
-      ctx.fillRect(rightX - lw - 10, ly - 32, 4, 38);
-    }
+    if (cur) lines.push(cur);
+    lines.forEach((l, i) => ctx.fillText(l, cx, y + i * lineH));
     return lines.length;
   }
 
-  // Luxury volumetric keynote background with rotating HUD radar rings, spotlights, cyber grid & sparks
-  function drawLuxuryBackground(t, accent, altColor, activeStep = 0) {
-    // Deep obsidian gradient base
-    const base = ctx.createRadialGradient(W * 0.72, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.85);
-    base.addColorStop(0, '#0D1526');
-    base.addColorStop(0.55, '#060912');
-    base.addColorStop(1, '#020307');
+  // Sleek OPEN Editorial Typography Wings (NO clunky boxes!)
+  function drawEditorialWings(book, isBack, localT, alpha, flipBurstT) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // LEFT WING: Massive subtle ghosted chapter number + razor-thin vertical champagne line + English motto
+    const lX = 94;
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.direction = 'ltr';
+    ctx.font = '900 138px "IBM Plex Mono", monospace';
+    ctx.fillStyle = book.accent + '18';
+    ctx.fillText(book.num, lX, 280);
+
+    // Thin vertical gold rule
+    const lineH = 128 * easeOutCubic(clamp01(localT / 0.7));
+    ctx.fillStyle = book.accent;
+    ctx.fillRect(lX, 304, 2.5, lineH);
+
+    // Crisp uppercase edition motto
+    ctx.font = '700 14px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#FFE6B0';
+    ctx.fillText(book.englishMotto, lX + 18, 332);
+
+    ctx.font = '600 12px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(246,241,231,0.58)';
+    ctx.fillText(isBack ? 'BACK COVER VIEW' : 'FRONT COVER VIEW', lX + 18, 358);
+
+    ctx.font = '700 12px "IBM Plex Mono", monospace';
+    ctx.fillStyle = book.jewel;
+    ctx.fillText(`BOOK ${book.num} OF 08`, lX + 18, 384);
+    ctx.restore();
+
+    // RIGHT WING: Open floating editorial diamond bullets (NO box!) dynamically swapping on flip
+    const rX = W - 82;
+    const activePts = isBack ? book.backPoints : book.frontPoints;
+    const heading = isBack ? 'تفاصيل الغلاف الخلفي' : 'أبرز مميزات الإصدار';
+    const revealStart = isBack ? flipBurstT + 0.08 : 0.25;
+
+    ctx.save();
+    ctx.textAlign = 'right';
+    ctx.direction = 'rtl';
+
+    ctx.font = '800 14px "IBM Plex Mono", monospace';
+    ctx.direction = 'ltr';
+    ctx.fillStyle = book.accent;
+    ctx.fillText(isBack ? '◆ BACK SIDE' : '◆ HIGHLIGHTS', rX, 224);
+
+    ctx.direction = 'rtl';
+    ctx.font = '900 24px "Cairo", sans-serif';
+    ctx.fillStyle = '#FFF8EB';
+    ctx.fillText(heading, rX, 260);
+
+    // Short hairline divider
+    ctx.fillStyle = book.accent + '88';
+    ctx.fillRect(rX - 110, 276, 110, 2);
+
+    // Animated diamond-bulleted items
+    activePts.forEach((pt, idx) => {
+      const p = easeOutCubic(clamp01((localT - revealStart - idx * 0.14) / 0.45));
+      if (p <= 0.01) return;
+      const py = 320 + idx * 46 + (1 - p) * 16;
+      ctx.save();
+      ctx.globalAlpha = alpha * p;
+      // Diamond gem marker
+      ctx.translate(rX - 6, py - 6);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = idx === 0 ? book.accent : book.jewel;
+      ctx.fillRect(-4.5, -4.5, 9, 9);
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = alpha * p;
+      ctx.font = '700 17px "Cairo", sans-serif';
+      ctx.fillStyle = '#EFE6D5';
+      ctx.fillText(pt, rX - 24, py);
+      ctx.restore();
+    });
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Shockwave + gold spark burst right as the book snaps into its back cover!
+  function drawPowerFlipBurst(cx, cy, localT, burstTime, accent, jewel) {
+    const dt = localT - burstTime;
+    if (dt < -0.25 || dt > 1.2) return;
+    const p = clamp01((dt + 0.2) / 1.35);
+    const ease = easeOutCubic(p);
+
+    ctx.save();
+    // Primary & secondary expanding shockwave rings
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = (1 - p) * 0.92;
+    ctx.lineWidth = (1 - p) * 11 + 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, 70 + ease * 340, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = jewel;
+    ctx.globalAlpha = (1 - p) * 0.65;
+    ctx.lineWidth = (1 - p) * 6 + 1;
+    ctx.beginPath(); ctx.arc(cx, cy, 40 + ease * 255, 0, Math.PI * 2); ctx.stroke();
+
+    // Radial kinetic speed lines bursting outward
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + 0.1;
+      const r1 = 110 + ease * 150;
+      const r2 = r1 + (1 - p) * 95 + 18;
+      ctx.strokeStyle = i % 2 ? accent : '#FFF8DC';
+      ctx.globalAlpha = (1 - p) * 0.62;
+      ctx.lineWidth = 2.2 * (1 - p * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+      ctx.stroke();
+    }
+
+    // Horizontal + Vertical anamorphic gold flash flare
+    if (dt > -0.2 && dt < 0.42) {
+      const fp = 1 - Math.abs(dt - 0.08) / 0.34;
+      if (fp > 0) {
+        const flH = ctx.createLinearGradient(cx - 540, cy, cx + 540, cy);
+        flH.addColorStop(0, 'transparent'); flH.addColorStop(0.5, '#FFFBEB'); flH.addColorStop(1, 'transparent');
+        ctx.globalAlpha = fp * 0.85; ctx.fillStyle = flH; ctx.fillRect(cx - 540, cy - 4, 1080, 8);
+
+        const flV = ctx.createLinearGradient(cx, cy - 280, cx, cy + 280);
+        flV.addColorStop(0, 'transparent'); flV.addColorStop(0.5, accent); flV.addColorStop(1, 'transparent');
+        ctx.globalAlpha = fp * 0.58; ctx.fillStyle = flV; ctx.fillRect(cx - 2.5, cy - 280, 5, 560);
+      }
+    }
+
+    // Bursting metallic sparks
+    flipSparks.forEach((sp, i) => {
+      const dist = ease * (sp.speed * 1.25) + 45;
+      const sx = cx + Math.cos(sp.angle) * dist;
+      const sy = cy + Math.sin(sp.angle) * dist;
+      ctx.globalAlpha = (1 - p) * 0.95;
+      ctx.fillStyle = i % 3 === 0 ? '#FFFBEB' : (i % 2 ? accent : jewel);
+      ctx.beginPath(); ctx.arc(sx, sy, sp.size * (1.2 - p * 0.4), 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawRoyalBackground(t, accent, jewel, stepIdx = 0) {
+    const base = ctx.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.5, W * 0.82);
+    base.addColorStop(0, '#1A151D');
+    base.addColorStop(0.55, '#0C0A10');
+    base.addColorStop(1, '#050407');
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, W, H);
 
-    // Volumetric diagonal stage spotlight beams
+    // Sweeping diagonal royal light shafts
     ctx.save();
     for (let i = 0; i < 2; i++) {
-      const beamX = i === 0 ? 220 + Math.sin(t * 0.7) * 90 : 1040 + Math.cos(t * 0.6) * 80;
-      const col = i === 0 ? altColor : accent;
-      const beam = ctx.createLinearGradient(beamX, 0, beamX + (i === 0 ? 260 : -260), H);
-      beam.addColorStop(0, col + '22');
+      const bx = i === 0 ? 180 + Math.sin(t * 0.42) * 120 : W - 180 + Math.cos(t * 0.36) * 120;
+      const col = i === 0 ? accent : jewel;
+      const beam = ctx.createLinearGradient(bx, 0, bx + (i === 0 ? 280 : -280), H);
+      beam.addColorStop(0, col + '20');
       beam.addColorStop(0.55, col + '08');
       beam.addColorStop(1, 'transparent');
       ctx.fillStyle = beam;
       ctx.beginPath();
-      ctx.moveTo(beamX - 95, 0);
-      ctx.lineTo(beamX + 95, 0);
-      ctx.lineTo(beamX + (i === 0 ? 440 : -90), H);
-      ctx.lineTo(beamX + (i === 0 ? 80 : -440), H);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(bx - 110, 0); ctx.lineTo(bx + 110, 0);
+      ctx.lineTo(bx + (i === 0 ? 460 : -90), H);
+      ctx.lineTo(bx + (i === 0 ? 90 : -460), H);
+      ctx.closePath(); ctx.fill();
     }
     ctx.restore();
 
-    // Subtle glowing radial aura behind showcase zone
-    const halo = ctx.createRadialGradient(990, 350, 15, 990, 350, 420);
-    halo.addColorStop(0, accent + '38');
-    halo.addColorStop(0.5, accent + '12');
-    halo.addColorStop(1, 'transparent');
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, 0, W, H);
+    // Liquid silk aurora glows
+    const g1 = ctx.createRadialGradient(W * 0.32 + Math.sin(t * 0.38) * 130, H * 0.34, 20, W * 0.32, H * 0.34, 430);
+    g1.addColorStop(0, accent + '2E'); g1.addColorStop(0.6, accent + '0C'); g1.addColorStop(1, 'transparent');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
 
-    // Subtle syntax code rain drifting vertically
-    ctx.font = '600 12px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.direction = 'ltr';
-    for (let i = 0; i < rainCols.length; i++) {
-      const c = rainCols[i];
-      const y = ((t * c.speed + c.offset) % (H + 160)) - 80;
-      ctx.fillStyle = i % 3 === 0 ? accent + '26' : 'rgba(148,163,184,0.10)';
-      ctx.fillText(c.txt, c.x, y);
-    }
+    const g2 = ctx.createRadialGradient(W * 0.68 + Math.cos(t * 0.32) * 130, H * 0.42, 20, W * 0.68, H * 0.42, 420);
+    g2.addColorStop(0, jewel + '28'); g2.addColorStop(0.6, jewel + '0A'); g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
 
-    // Glowing scrolling perspective cyber floor
-    const horizon = 548;
-    const gridFade = ctx.createLinearGradient(0, horizon, 0, H);
-    gridFade.addColorStop(0, accent + '00');
-    gridFade.addColorStop(0.35, accent + '28');
-    gridFade.addColorStop(1, accent + '40');
-    ctx.strokeStyle = gridFade;
-    ctx.lineWidth = 1.1;
-    for (let i = -9; i <= 9; i++) {
+    // Subtle rotating astrolabe compass ring
+    ctx.save();
+    ctx.translate(W / 2, 285);
+    ctx.rotate(t * 0.14);
+    ctx.strokeStyle = accent + '24';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([10, 12]);
+    ctx.beginPath(); ctx.arc(0, 0, 260, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = jewel + '20';
+    ctx.beginPath(); ctx.arc(0, 0, 306, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Soft silk flowing ribbon waves
+    ctx.save();
+    for (let r = 0; r < 3; r++) {
       ctx.beginPath();
-      ctx.moveTo(W / 2 + i * 74, horizon);
-      ctx.lineTo(W / 2 + i * 240, H);
+      const baseY = 225 + r * 70;
+      ctx.moveTo(0, baseY);
+      for (let x = 0; x <= W; x += 64) {
+        ctx.lineTo(x, baseY + Math.sin(x * 0.0045 + t * (0.6 + r * 0.15) + r * 1.4) * (32 + r * 10));
+      }
+      ctx.strokeStyle = r === 1 ? accent + '28' : jewel + '1A';
+      ctx.lineWidth = r === 1 ? 2.1 : 1.2;
       ctx.stroke();
     }
-    const zScroll = (t * 64) % 34;
-    for (let y = horizon + zScroll; y < H; y += 34) {
-      const p = (y - horizon) / (H - horizon);
-      ctx.strokeStyle = accent + Math.floor(14 + p * 38).toString(16).padStart(2, '0');
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
+    ctx.restore();
 
-    // Glowing horizon laser line
-    const laser = ctx.createLinearGradient(0, 0, W, 0);
-    laser.addColorStop(0, 'transparent');
-    laser.addColorStop(0.5, accent + '99');
-    laser.addColorStop(1, 'transparent');
-    ctx.fillStyle = laser;
-    ctx.fillRect(0, horizon, W, 1.5);
+    // Reflective obsidian floor
+    const floorGrad = ctx.createLinearGradient(0, 445, 0, H);
+    floorGrad.addColorStop(0, 'rgba(255,255,255,0)');
+    floorGrad.addColorStop(0.35, 'rgba(217,174,96,0.06)');
+    floorGrad.addColorStop(1, 'rgba(0,0,0,0.70)');
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, 445, W, H - 445);
 
-    // Floating energy constellation & glowing embers
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const px = (p.x + t * p.vx + W * 6) % W;
-      const py = (p.y + t * p.vy + H * 6) % H;
-      ctx.fillStyle = (i % 3 === 0 ? altColor : accent) + Math.floor(p.alpha * 180).toString(16).padStart(2, '0');
-      ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
-      if (i % 2 === 0) {
-        for (let j = i + 2; j < particles.length; j += 5) {
-          const q = particles[j];
-          const qx = (q.x + t * q.vx + W * 6) % W;
-          const qy = (q.y + t * q.vy + H * 6) % H;
-          const d2 = (px - qx) ** 2 + (py - qy) ** 2;
-          if (d2 < 17000) {
-            ctx.strokeStyle = accent + '1E';
-            ctx.lineWidth = 0.8;
-            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
-          }
-        }
+    // Floating champagne bokeh dust
+    for (let i = 0; i < dust.length; i++) {
+      const p = dust[i];
+      const px = (p.x + t * p.vx + W * 4) % W;
+      const py = (p.y + t * p.vy + H * 4) % H;
+      const col = i % 3 === 0 ? '#FFF0C2' : (i % 2 === 0 ? accent : jewel);
+      if (p.blur) {
+        const bg = ctx.createRadialGradient(px, py, 0.5, px, py, p.r * 3.2);
+        bg.addColorStop(0, col + Math.floor(p.alpha * 160).toString(16).padStart(2, '0'));
+        bg.addColorStop(1, 'transparent');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(px, py, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = col + Math.floor(p.alpha * 220).toString(16).padStart(2, '0');
+        ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    // Subtle cinema corner brackets
-    ctx.strokeStyle = accent + '99';
-    ctx.lineWidth = 2.2;
-    const m = 26, L = 26;
-    ctx.beginPath();
-    ctx.moveTo(m, m + L); ctx.lineTo(m, m); ctx.lineTo(m + L, m);
-    ctx.moveTo(W - m - L, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + L);
-    ctx.moveTo(m, H - m - L - 8); ctx.lineTo(m, H - m - 8); ctx.lineTo(m + L, H - m - 8);
-    ctx.moveTo(W - m - L, H - m - 8); ctx.lineTo(W - m, H - m - 8); ctx.lineTo(W - m, H - m - L - 8);
+    // Ultra-thin royal editorial frame
+    ctx.strokeStyle = 'rgba(217, 174, 96, 0.24)';
+    ctx.lineWidth = 1.2;
+    roundRectPath(22, 22, W - 44, H - 44, 14);
     ctx.stroke();
 
-    // Animated glowing circuit-board traces
-    drawCircuitTraces(t, accent, altColor);
+    ctx.font = '700 13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left'; ctx.direction = 'ltr'; ctx.fillStyle = '#E5CFA0';
+    ctx.fillText('THE CODEFATHER  ·  SIGNATURE EDITION', 46, 50);
 
-    // Subtle bottom-left live telemetry & equalizer bars
-    drawBeatBars(54, H - 30, t, accent);
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.direction = 'ltr';
-    ctx.fillStyle = 'rgba(203, 213, 225, 0.58)';
-    ctx.fillText('60FPS · 16:9 · UHD MOTION', 120, H - 34);
-
-    // Top HUD: Brand left + 8 live progress dots right
-    ctx.font = '700 16px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.direction = 'ltr';
-    ctx.fillStyle = '#FFD166';
-    ctx.fillText('THE CODEFATHER  ·  TERM 02', 52, 54);
-
-    // Mini dot timeline in top-right HUD
-    for (let d = 0; d < 8; d++) {
-      const dx = W - 58 - (7 - d) * 18;
-      const isActive = d + 1 === activeStep;
-      const isDone = activeStep > d + 1;
-      ctx.fillStyle = isActive ? accent : (isDone ? '#FFD166' : 'rgba(255,255,255,0.22)');
-      ctx.beginPath();
-      ctx.arc(dx, 48, isActive ? 5.2 : 3.2, 0, Math.PI * 2);
-      ctx.fill();
+    for (let d = 0; d < 10; d++) {
+      const dx = W - 52 - (9 - d) * 15;
+      const isAct = d + 1 === stepIdx;
+      const isDone = stepIdx > d + 1;
+      ctx.fillStyle = isAct ? accent : (isDone ? '#D9AE60' : 'rgba(246,241,231,0.18)');
+      ctx.beginPath(); ctx.arc(dx, 46, isAct ? 4.4 : 2.6, 0, Math.PI * 2); ctx.fill();
     }
   }
 
-
-  // Vector spinning wireframe globe icon for KAMALELMARAKBY.COM
-  function drawGlobeIcon(cx, cy, r, t, color) {
+  function drawLuxuryBookPedestal(cx, cy, rX, t, accent, jewel) {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-    // Equator & latitude lines
-    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
-    // Spinning longitude meridian
-    const rx = Math.max(2, Math.abs(Math.cos(t * 1.4)) * r);
-    ctx.beginPath(); ctx.ellipse(0, 0, rx, r, 0, 0, Math.PI * 2); ctx.stroke();
+    const pool = ctx.createRadialGradient(0, 0, 8, 0, 0, rX * 1.15);
+    pool.addColorStop(0, accent + '4A');
+    pool.addColorStop(0.55, jewel + '1A');
+    pool.addColorStop(1, 'transparent');
+    ctx.fillStyle = pool;
+    ctx.beginPath(); ctx.ellipse(0, 0, rX * 1.15, 28, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = accent + '77';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, rX * (0.94 + Math.sin(t * 2.1) * 0.02), 18, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
   }
 
-  // Animated glowing circuit-board traces with traveling energy pulses
-  function drawCircuitTraces(t, color, alt) {
-    const traces = [
-      [[0, 140], [160, 140], [220, 200], [340, 200]],
-      [[0, 440], [120, 440], [180, 380], [280, 380]],
-      [[W, 170], [W - 140, 170], [W - 200, 230], [W - 280, 230]],
-      [[W, 470], [W - 190, 470], [W - 250, 410], [W - 320, 410]],
-    ];
-    ctx.save();
-    traces.forEach((pts, idx) => {
-      ctx.strokeStyle = (idx % 2 ? alt : color) + '26';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
-
-      // End node circle
-      const last = pts[pts.length - 1];
-      ctx.fillStyle = (idx % 2 ? alt : color) + '77';
-      ctx.beginPath(); ctx.arc(last[0], last[1], 3.5, 0, Math.PI * 2); ctx.fill();
-
-      // Traveling bright energy pulse along trace
-      const segCount = pts.length - 1;
-      const prog = ((t * 0.55 + idx * 0.27) % 1) * segCount;
-      const sIdx = Math.min(segCount - 1, Math.floor(prog));
-      const f = prog - sIdx;
-      const px = pts[sIdx][0] + (pts[sIdx + 1][0] - pts[sIdx][0]) * f;
-      const py = pts[sIdx][1] + (pts[sIdx + 1][1] - pts[sIdx][1]) * f;
-      const glow = ctx.createRadialGradient(px, py, 1, px, py, 16);
-      glow.addColorStop(0, '#FFFFFF');
-      glow.addColorStop(0.35, (idx % 2 ? alt : color));
-      glow.addColorStop(1, 'transparent');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-  }
-
-  // Anamorphic horizontal cinema lens flare on transitions
-  function drawLensFlare(localT, y, color) {
-    if (localT > 0.65) return;
-    const p = clamp01(localT / 0.65);
-    const alpha = Math.sin(p * Math.PI) * 0.72;
-    const cx = W * (0.2 + p * 0.65);
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const fl = ctx.createLinearGradient(cx - 420, y, cx + 420, y);
-    fl.addColorStop(0, 'transparent');
-    fl.addColorStop(0.5, color);
-    fl.addColorStop(1, 'transparent');
-    ctx.fillStyle = fl;
-    ctx.fillRect(cx - 420, y - 3, 840, 6);
-    const core = ctx.createRadialGradient(cx, y, 2, cx, y, 70);
-    core.addColorStop(0, '#FFFFFF');
-    core.addColorStop(0.3, color);
-    core.addColorStop(1, 'transparent');
-    ctx.fillStyle = core;
-    ctx.beginPath(); ctx.arc(cx, y, 70, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
-
-  // Subtle live equalizer / telemetry bars in bottom-left HUD
-  function drawBeatBars(x, y, t, color) {
-    ctx.save();
-    for (let i = 0; i < 8; i++) {
-      const h = 6 + Math.abs(Math.sin(t * 7.5 + i * 0.9)) * 18;
-      ctx.fillStyle = i % 2 ? color : '#FFD166';
-      ctx.fillRect(x + i * 7, y - h, 4, h);
-    }
-    ctx.restore();
-  }
-
-  // Spinning hexagon tech halo behind hero book
-  function drawHexHalo(cx, cy, r, t, color) {
+  function drawOrbitRing(cx, cy, r, t, accent) {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(t * 0.35);
-    ctx.strokeStyle = color + '48';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      const px = Math.cos(a) * r, py = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.stroke();
+    ctx.rotate(-0.18);
+    ctx.strokeStyle = accent + '38';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+
+    const a = t * 1.4;
+    const gx = Math.cos(a) * r, gy = Math.sin(a) * r * 0.28;
+    const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 14);
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.35, accent); g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, 14, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
-  // Rotating concentric HUD radar rings behind hero book
-  function drawHudRadar(cx, cy, r, t, color, alt) {
-    ctx.save();
-    ctx.translate(cx, cy);
-
-    // Outer dashed ring
-    ctx.save();
-    ctx.rotate(t * 0.45);
-    ctx.strokeStyle = color + '44';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([14, 10]);
-    ctx.beginPath(); ctx.arc(0, 0, r + 42, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-
-    // Counter-rotating tech arc
-    ctx.save();
-    ctx.rotate(-t * 0.72);
-    ctx.strokeStyle = alt + '77';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(0, 0, r + 18, 0.2, 1.8); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, r + 18, 3.3, 4.9); ctx.stroke();
-    ctx.restore();
-
-    // Fine degree ticks
-    ctx.save();
-    ctx.rotate(t * 0.22);
-    ctx.strokeStyle = color + '35';
-    ctx.lineWidth = 1.5;
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * (r + 56), Math.sin(a) * (r + 56));
-      ctx.lineTo(Math.cos(a) * (r + 64), Math.sin(a) * (r + 64));
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    ctx.restore();
-  }
-
-  // Expanding shockwave + spark burst on book entrance
-  function drawEntryBurst(cx, cy, localT, color, alt) {
-    if (localT > 0.95) return;
-    const p = clamp01(localT / 0.85);
-    const ease = easeOutCubic(p);
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.globalAlpha = (1 - p) * 0.75;
-    ctx.lineWidth = (1 - p) * 8 + 1;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 40 + ease * 270, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Spark particles flying outward
-    sparks.forEach((s, idx) => {
-      const dist = ease * s.speed + 25;
-      const sx = cx + Math.cos(s.angle) * dist;
-      const sy = cy + Math.sin(s.angle) * dist;
-      ctx.fillStyle = idx % 2 ? color : alt;
-      ctx.globalAlpha = (1 - p) * 0.9;
-      ctx.beginPath(); ctx.arc(sx, sy, s.size * (1 - p * 0.4), 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-  }
-
-  function drawBookObject(book, img, x, y, w, h, tiltAngle, localT) {
-    ctx.save();
-    ctx.translate(x + w / 2, y + h / 2);
-    const sway = Math.sin(localT * 2.6) * 0.048 + tiltAngle;
-    const squash = 1 - Math.abs(Math.sin(localT * 2.0)) * 0.05;
-    ctx.rotate(sway);
-    ctx.scale(squash, 1);
-
-    // Neon floor reflection disc
-    const refGrad = ctx.createRadialGradient(0, h / 2 + 28, 6, 0, h / 2 + 28, w * 0.56);
-    refGrad.addColorStop(0, book.color + '55');
-    refGrad.addColorStop(1, 'transparent');
-    ctx.fillStyle = refGrad;
-    ctx.beginPath();
-    ctx.ellipse(0, h / 2 + 28, w * 0.55, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 3D book page stack thickness
-    ctx.fillStyle = '#E2E8F0';
-    roundRectPath(-w / 2 - 12, -h / 2 + 6, 15, h - 12, 4);
-    ctx.fill();
-    ctx.fillStyle = '#64748B';
-    ctx.fillRect(-w / 2 - 8, -h / 2 + 8, 2, h - 16);
-
-    // Soft outer rim glow
-    ctx.strokeStyle = book.color + '66';
-    ctx.lineWidth = 9;
-    roundRectPath(-w / 2, -h / 2, w, h, 14);
-    ctx.stroke();
-
-    // Main book body clipped
-    ctx.fillStyle = book.dark;
-    roundRectPath(-w / 2, -h / 2, w, h, 12);
-    ctx.fill();
-
-    ctx.save();
-    roundRectPath(-w / 2, -h / 2, w, h, 12);
-    ctx.clip();
-
+  function drawBookFaceContent(book, img, w, h, isBack, localT) {
     if (img) {
       ctx.drawImage(img, -w / 2, -h / 2, w, h);
-    } else {
-      ctx.textAlign = 'center';
-      ctx.direction = 'rtl';
-      ctx.fillStyle = '#FFFFFF';
+    } else if (!isBack) {
+      const bg = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      bg.addColorStop(0, '#1B161E'); bg.addColorStop(1, book.deep);
+      ctx.fillStyle = bg; ctx.fillRect(-w / 2, -h / 2, w, h);
+
+      if (book.chess) {
+        const cs = 34;
+        for (let r = 0; r < Math.ceil(h / cs); r++) {
+          for (let c = 0; c < Math.ceil(w / cs); c++) {
+            if ((r + c) % 2 === 0) {
+              ctx.fillStyle = 'rgba(217,174,96,0.10)';
+              ctx.fillRect(-w / 2 + c * cs, -h / 2 + r * cs, cs, cs);
+            }
+          }
+        }
+      }
+      ctx.strokeStyle = book.accent + '66'; ctx.lineWidth = 1.5;
+      roundRectPath(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 8); ctx.stroke();
+
+      ctx.font = '700 12px "IBM Plex Mono", monospace'; ctx.fillStyle = book.accent;
+      ctx.textAlign = 'center'; ctx.direction = 'ltr';
+      ctx.fillText(`BOOK ${book.num} / 08`, 0, -h / 2 + 44);
+
+      ctx.direction = 'rtl'; ctx.fillStyle = '#FFF8EB';
       ctx.font = '900 30px "Cairo", sans-serif';
-      ctx.fillText(book.title.split('(')[0].trim(), 0, -4);
-      ctx.fillStyle = book.color;
-      ctx.font = '700 15px "IBM Plex Mono", monospace';
-      ctx.fillText(book.tag, 0, 36);
+      ctx.fillText(book.title.split('(')[0].trim(), 0, -6);
+
+      ctx.fillStyle = book.accent; ctx.font = '700 14px "IBM Plex Mono", monospace';
+      ctx.fillText(book.tag, 0, 34);
+
+      ctx.direction = 'ltr'; ctx.font = '600 10px "IBM Plex Mono", monospace';
+      ctx.fillStyle = 'rgba(246,241,231,0.58)';
+      ctx.fillText('KAMALELMARAKBY.COM', 0, h / 2 - 28);
+    } else {
+      // Back cover fallback matched to the real book colors & titles
+      const bg = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      bg.addColorStop(0, '#100E14'); bg.addColorStop(1, book.deep);
+      ctx.fillStyle = bg; ctx.fillRect(-w / 2, -h / 2, w, h);
+
+      ctx.strokeStyle = book.accent + '66'; ctx.lineWidth = 1.5;
+      roundRectPath(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 8); ctx.stroke();
+
+      ctx.fillStyle = book.accent;
+      roundRectPath(-w / 2 + 26, -h / 2 + 26, w - 52, 32, 6); ctx.fill();
+      ctx.fillStyle = '#0D0A07'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+      ctx.font = '700 12px "IBM Plex Mono", monospace';
+      ctx.fillText(`BACK COVER · ${book.num}`, 0, -h / 2 + 46);
+
+      ctx.fillStyle = '#FFF8EB'; ctx.direction = 'rtl';
+      ctx.font = '900 20px "Cairo", sans-serif';
+      drawCenteredRTL(book.backTitle, 0, -h / 2 + 96, w - 48, 28, '900 20px "Cairo", sans-serif', '#FFF8EB', 1);
+
+      ctx.font = '700 14px "Cairo", sans-serif'; ctx.textAlign = 'right';
+      (book.backPoints || []).forEach((pt, idx) => {
+        const py = -h / 2 + 162 + idx * 36;
+        ctx.fillStyle = book.accent;
+        ctx.beginPath(); ctx.arc(w / 2 - 28, py - 4, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#EAE0CE';
+        ctx.fillText(pt, w / 2 - 42, py);
+      });
+
+      const bcW = 148, bcH = 42, bcX = -bcW / 2, bcY = h / 2 - 82;
+      ctx.fillStyle = '#FFFBF2'; roundRectPath(bcX, bcY, bcW, bcH, 6); ctx.fill();
+      ctx.fillStyle = '#18141A';
+      for (let x = 10; x < bcW - 10; x += 6) ctx.fillRect(bcX + x, bcY + 7, (x * 7) % 5 === 0 ? 3.5 : 1.7, bcH - 16);
+
+      ctx.font = '600 10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+      ctx.fillStyle = 'rgba(246,241,231,0.58)';
+      ctx.fillText('KAMALELMARAKBY.COM', 0, h / 2 - 22);
     }
 
-    // Dual diagonal glossy light sweep
-    const sweepPos = -w + ((localT * 310) % (w * 2.9));
+    const sweepPos = -w + ((localT * 270) % (w * 2.8));
     const gloss = ctx.createLinearGradient(sweepPos, -h / 2, sweepPos + 120, h / 2);
-    gloss.addColorStop(0, 'transparent');
-    gloss.addColorStop(0.5, 'rgba(255,255,255,0.28)');
-    gloss.addColorStop(1, 'transparent');
-    ctx.fillStyle = gloss;
-    ctx.fillRect(-w / 2, -h / 2, w, h);
+    gloss.addColorStop(0, 'transparent'); gloss.addColorStop(0.5, 'rgba(255,244,214,0.30)'); gloss.addColorStop(1, 'transparent');
+    ctx.fillStyle = gloss; ctx.fillRect(-w / 2, -h / 2, w, h);
+  }
 
+  // POWERFUL 3D Book Flip (anticipation recoil -> zoom punch -> fast Y-axis whip -> gilded spine -> overshoot settle!)
+  function drawPowerBook3D(book, frontImg, backImg, cx, cy, w, h, flipRad, punchScale, tiltZ, localT) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(punchScale, punchScale);
+
+    const cosA = Math.cos(flipRad);
+    const sinA = Math.sin(flipRad);
+    const isBack = cosA < 0;
+    const scaleX = Math.max(0.035, Math.abs(cosA));
+    const pitchScaleY = 1 - Math.abs(sinA) * 0.05;
+
+    ctx.rotate(Math.sin(localT * 2.0) * 0.022 + tiltZ);
+
+    const spineW = Math.max(12, Math.abs(sinA) * 48 + 8);
+    const spineSide = sinA >= 0 ? -1 : 1;
+    const halfFaceW = (w * scaleX) / 2;
+    const spineX = spineSide > 0 ? halfFaceW - 4 : -halfFaceW - spineW + 4;
+
+    const sg = ctx.createLinearGradient(spineX, 0, spineX + spineW, 0);
+    sg.addColorStop(0, '#8C7A5B'); sg.addColorStop(0.45, '#F3E5C5'); sg.addColorStop(1, '#5E4E36');
+    ctx.fillStyle = sg;
+    roundRectPath(spineX, -h / 2 + 5, spineW, h - 10, 4); ctx.fill();
+
+    ctx.fillStyle = 'rgba(20,16,12,0.28)';
+    for (let lx = 4; lx < spineW - 4; lx += 5) ctx.fillRect(spineX + lx, -h / 2 + 9, 1, h - 18);
+
+    ctx.save();
+    ctx.transform(scaleX, sinA * 0.14, 0, pitchScaleY, 0, 0);
+
+    ctx.shadowColor = book.accent + '77';
+    ctx.shadowBlur = 34 + Math.abs(sinA) * 28;
+    ctx.fillStyle = book.deep;
+    roundRectPath(-w / 2, -h / 2, w, h, 12); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.save();
+    roundRectPath(-w / 2, -h / 2, w, h, 12); ctx.clip();
+    drawBookFaceContent(book, isBack ? backImg : frontImg, w, h, isBack, localT);
+    ctx.fillStyle = `rgba(0,0,0,${(Math.abs(sinA) * 0.40).toFixed(3)})`;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
     ctx.restore();
 
-    // Crisp metallic border
-    ctx.strokeStyle = book.color;
-    ctx.lineWidth = 2.6;
-    roundRectPath(-w / 2, -h / 2, w, h, 12);
-    ctx.stroke();
+    ctx.strokeStyle = book.accent;
+    ctx.lineWidth = 2.8;
+    roundRectPath(-w / 2, -h / 2, w, h, 12); ctx.stroke();
+    ctx.restore();
 
+    ctx.restore();
+    return isBack;
+  }
+
+  function drawStickerTile(idx, cx, cy, size, rot, scale, localT) {
+    const def = STICKER_DEFS[idx];
+    const indImg = loadedStickers[idx];
+    const sheetImg = loadedImgs[7];
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot + Math.sin(localT * 2.6 + idx * 0.8) * 0.045);
+    ctx.scale(scale, scale);
+
+    ctx.shadowColor = 'rgba(0,0,0,0.62)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFDF7';
+    roundRectPath(-size / 2 - 5, -size / 2 - 5, size + 10, size + 10, 19); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    ctx.save();
+    roundRectPath(-size / 2, -size / 2, size, size, 16); ctx.clip();
+    if (indImg) {
+      ctx.drawImage(indImg, -size / 2, -size / 2, size, size);
+    } else if (sheetImg) {
+      const col = idx % 5, row = Math.floor(idx / 5);
+      const sw = sheetImg.naturalWidth / 5, sh = sheetImg.naturalHeight / 3;
+      ctx.drawImage(sheetImg, col * sw, row * sh, sw, sh, -size / 2, -size / 2, size, size);
+    } else {
+      ctx.fillStyle = def.bg; ctx.fillRect(-size / 2, -size / 2, size, size);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.8;
+      roundRectPath(-size / 2 + 6, -size / 2 + 6, size - 12, size - 12, 12); ctx.stroke();
+      ctx.fillStyle = def.fg; ctx.textAlign = 'center'; ctx.direction = 'rtl';
+      ctx.font = '900 18px "Cairo", sans-serif'; ctx.fillText(def.label, 0, -2);
+      ctx.font = '700 10px "IBM Plex Mono", monospace'; ctx.direction = 'ltr';
+      ctx.globalAlpha = 0.88; ctx.fillText(def.sub, 0, 22); ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // Scratch foil layer revealing masked 15-X placeholder (never exposing any real code!)
+  const SCRATCH_W = 370, SCRATCH_H = 88;
+  const scratchCanvas = document.createElement('canvas');
+  scratchCanvas.width = SCRATCH_W; scratchCanvas.height = SCRATCH_H;
+  const sctx = scratchCanvas.getContext('2d');
+
+  function rebuildScratchFoil(progress) {
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.clearRect(0, 0, SCRATCH_W, SCRATCH_H);
+    const foil = sctx.createLinearGradient(0, 0, SCRATCH_W, SCRATCH_H);
+    foil.addColorStop(0, '#9E8C6E'); foil.addColorStop(0.28, '#EFE2C6');
+    foil.addColorStop(0.55, '#7F6E53'); foil.addColorStop(0.82, '#DECBA3'); foil.addColorStop(1, '#5D4F39');
+    sctx.fillStyle = foil; sctx.fillRect(0, 0, SCRATCH_W, SCRATCH_H);
+
+    sctx.strokeStyle = 'rgba(255,255,255,0.20)'; sctx.lineWidth = 4;
+    for (let x = -SCRATCH_H; x < SCRATCH_W + SCRATCH_H; x += 20) {
+      sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x + SCRATCH_H, SCRATCH_H); sctx.stroke();
+    }
+    sctx.fillStyle = '#241C10'; sctx.font = '800 17px "Cairo", sans-serif';
+    sctx.textAlign = 'center';
+    sctx.fillText('اخربش بالعملة الذهبية لكشف الكود', SCRATCH_W / 2, SCRATCH_H / 2 + 6);
+
+    if (progress <= 0) return { cx: 24, cy: 26 };
+    const steps = Math.floor(progress * 96);
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.lineWidth = 36;
+    let lastX = 24, lastY = 26;
+    sctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const p = i / 96;
+      const cx = 24 + p * (SCRATCH_W - 48);
+      const cy = SCRATCH_H / 2 + Math.sin(p * Math.PI * 5.2) * 23;
+      if (i === 0) sctx.moveTo(cx, cy); else sctx.lineTo(cx, cy);
+      lastX = cx; lastY = cy;
+    }
+    sctx.stroke();
+    if (progress > 0.94) {
+      sctx.fillStyle = `rgba(0,0,0,${clamp01((progress - 0.94) / 0.06)})`;
+      sctx.fillRect(0, 0, SCRATCH_W, SCRATCH_H);
+    }
+    sctx.globalCompositeOperation = 'source-over';
+    return { cx: lastX, cy: lastY };
+  }
+
+  function drawLuxuryGoldCoin(cx, cy, angle) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(angle);
+    ctx.shadowColor = 'rgba(0,0,0,0.68)'; ctx.shadowBlur = 22; ctx.shadowOffsetX = 7; ctx.shadowOffsetY = 12;
+    ctx.fillStyle = '#925E12'; ctx.beginPath(); ctx.arc(5, 5, 38, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#C9983A';
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 37.5, Math.sin(a) * 37.5, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    const g = ctx.createRadialGradient(-12, -14, 4, 0, 0, 39);
+    g.addColorStop(0, '#FFF8D6'); g.addColorStop(0.28, '#F7D674'); g.addColorStop(0.68, '#C88E29'); g.addColorStop(1, '#784D0C');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+
+    ctx.strokeStyle = 'rgba(255,250,220,0.75)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(120,77,12,0.45)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = '#5C3A06'; ctx.font = '900 22px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillText('★', 0, 8);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.60)';
+    ctx.beginPath(); ctx.ellipse(-12, -14, 11, 4.5, -0.55, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGlobeIcon(cx, cy, r, t, color) {
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, Math.max(2, Math.abs(Math.cos(t * 1.4)) * r), r, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
   }
 
   function drawFullHalfPortrait(img, x, y, w, h, zoom, placeholderLabel, accent) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x, y, w, h);
-    ctx.clip();
-
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     if (img) {
-      const imgRatio = img.width / img.height;
-      const boxRatio = w / h;
+      const ir = img.width / img.height, br = w / h;
       let sx = 0, sy = 0, sw = img.width, sh = img.height;
-      if (imgRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        sx = (img.width - sw) / 2;
-      } else {
-        sh = img.width / boxRatio;
-        sy = Math.max(0, (img.height - sh) * 0.14);
-      }
+      if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
+      else { sh = img.width / br; sy = Math.max(0, (img.height - sh) * 0.14); }
       const dw = w * zoom, dh = h * zoom;
-      const dx = x - (dw - w) / 2;
-      const dy = y - (dh - h) * 0.25;
-      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      ctx.drawImage(img, sx, sy, sw, sh, x - (dw - w) / 2, y - (dh - h) * 0.25, dw, dh);
     } else {
       const bg = ctx.createLinearGradient(x, y, x, y + h);
-      bg.addColorStop(0, '#131F31');
-      bg.addColorStop(1, '#070B12');
-      ctx.fillStyle = bg;
-      ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = accent + '36';
+      bg.addColorStop(0, '#1D1821'); bg.addColorStop(1, '#09070C');
+      ctx.fillStyle = bg; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = accent + '30';
       ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.34, 78, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.85, 168, Math.PI, 0); ctx.fill();
       ctx.font = '600 18px "IBM Plex Mono", monospace';
@@ -744,286 +1137,551 @@ canvas#stage { display: block; width: 100%; height: 100%; }
   }
 
   function renderAtTime(t) {
-    if (t < INTRO_END) {
-      // 00 - 03s: Keynote Grand Opening
-      const localT = t;
-      const enter = easeOutQuint(clamp01(localT / 0.55));
-      const exit = clamp01((INTRO_END - localT) / 0.28);
-      drawLuxuryBackground(t, '#00E5FF', '#FFD166', 0);
+    if (!Number.isFinite(t)) t = 0;
+    t = Math.max(0, Math.min(TOTAL_DUR - 0.001, t));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
 
-      // Center expanding energy ring behind title
-      drawHudRadar(W / 2, H / 2 - 12, 185, t * 1.4, '#00E5FF', '#FFD166');
-      drawEntryBurst(W / 2, H / 2 - 12, localT, '#FFD166', '#00E5FF');
-      drawLensFlare(localT, H / 2 - 12, '#00E5FF');
+    const { idx: sIdx, scene, localT } = getSceneAt(t);
+    sceneButtons.forEach((b, i) => b.classList.toggle('active', i === sIdx));
+
+    if (scene.id === 'intro') {
+      const enter = easeOutQuint(clamp01(localT / 0.85));
+      const exit = clamp01((scene.dur - localT) / 0.45);
+      drawRoyalBackground(t, '#D9AE60', '#E11D48', 0);
+      drawOrbitRing(W / 2, H / 2 - 12, 300, t, '#D9AE60');
 
       ctx.save();
       ctx.globalAlpha = Math.min(enter, exit);
-      const lift = (1 - enter) * 34;
+      const lift = (1 - enter) * 30;
 
-      ctx.textAlign = 'center';
-      ctx.direction = 'ltr';
-      ctx.fillStyle = '#7CEBFF';
-      ctx.font = '700 21px "IBM Plex Mono", monospace';
-      const cmd = '> launch_term2("kamal_elmarakby");';
-      ctx.fillText(cmd.slice(0, Math.floor(cmd.length * clamp01(localT / 0.72))), W / 2, 250 + lift);
+      ctx.fillStyle = 'rgba(217,174,96,0.14)'; ctx.strokeStyle = 'rgba(217,174,96,0.55)'; ctx.lineWidth = 1.2;
+      roundRectPath(W / 2 - 150, 198 + lift, 300, 36, 18); ctx.fill(); ctx.stroke();
 
+      ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillStyle = '#FFE6B0';
+      ctx.font = '700 13px "IBM Plex Mono", monospace';
+      ctx.fillText('SIGNATURE EDITION  ·  2027', W / 2, 221 + lift);
+
+      ctx.direction = 'rtl'; ctx.fillStyle = '#FFF8EB';
+      ctx.font = '900 80px "Cairo", sans-serif';
+      ctx.fillText('بكادج الترم التاني', W / 2, 344 + lift);
+
+      const barW = 240 * easeOutCubic(clamp01((localT - 0.35) / 0.7));
+      ctx.fillStyle = '#D9AE60'; ctx.fillRect(W / 2 - barW / 2, 376 + lift, barW, 2.5);
+
+      ctx.fillStyle = '#E5CFA0'; ctx.font = '800 32px "Cairo", sans-serif';
+      ctx.fillText('المهندس كمال المراكبي — The CodeFather', W / 2, 434 + lift);
+
+      ctx.direction = 'ltr'; ctx.fillStyle = 'rgba(246,241,231,0.62)';
+      ctx.font = '600 14px "IBM Plex Mono", monospace';
+      ctx.fillText('8 BOOKS  ·  POWER 3D FLIP  ·  15 STICKERS  ·  VIP EXAM CODE', W / 2, 482 + lift);
+      ctx.restore();
+
+    } else if (scene.bookIdx !== undefined && scene.id !== 'stickers') {
+      const book = BOOKS[scene.bookIdx];
+      const enter = easeOutCubic(clamp01(localT / 0.50));
+      const exit = clamp01((scene.dur - localT) / 0.38);
+
+      drawRoyalBackground(t, book.accent, book.jewel, scene.bookIdx + 1);
+      const cx = W / 2, cy = 278 + Math.sin(localT * 1.9) * 7;
+
+      drawLuxuryBookPedestal(cx, 488, 178, t, book.accent, book.jewel);
+      drawOrbitRing(cx, cy + 10, 218, t * 0.9, book.accent);
+
+      // POWER 3D FLIP timing:
+      // 0.00 - 1.95s : Front Cover showcase
+      // 1.95 - 2.18s : Anticipation wind-up (-0.28 rad)
+      // 2.18 - 3.05s : Fast powerful whip 180deg Y-axis + scale zoom punch!
+      // 2.62s        : Shockwave ring + horizontal flash + spark burst!
+      // 3.05 - 6.00s : Back Cover settled with exact real Arabic caption!
+      // EXPLOSIVE 540deg (1.5 turns) POWER WHIP FLIP + Zoom Punch + Ghost Motion Blur + Micro Impact Shake!
+      let flipRad = 0, punchScale = 1, tiltZ = 0, shakeX = 0, shakeY = 0;
+      const isSpinning = localT >= 2.00 && localT < 3.12;
+      if (localT >= 1.72 && localT < 2.00) {
+        const wP = (localT - 1.72) / 0.28;
+        flipRad = -Math.sin(wP * Math.PI) * 0.45;
+        tiltZ = -Math.sin(wP * Math.PI) * 0.09;
+        punchScale = 1 - Math.sin(wP * Math.PI) * 0.09;
+      } else if (isSpinning) {
+        const fP = (localT - 2.00) / 1.12;
+        flipRad = easeOutBack(clamp01(fP)) * (Math.PI * 3); // 540deg whip spin!
+        punchScale = 1 + Math.sin(fP * Math.PI) * 0.24;
+        tiltZ = Math.sin(fP * Math.PI * 2) * 0.10;
+      } else if (localT >= 3.12) {
+        flipRad = Math.PI * 3; // Cleanly locks on Back Cover!
+        if (localT < 3.36) {
+          const damp = 1 - (localT - 3.12) / 0.24;
+          shakeX = Math.sin(localT * 95) * 6 * damp;
+          shakeY = Math.cos(localT * 82) * 4 * damp;
+        }
+      }
+
+      drawPowerFlipBurst(cx, cy, localT, 3.04, book.accent, book.jewel);
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+      const scaleIn = 0.86 + 0.14 * easeOutBack(clamp01(localT / 0.65));
+
+      // Motion-blur ghost echo trail while whipping rapidly
+      if (isSpinning) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(enter, exit) * 0.22;
+        drawPowerBook3D(book, loadedImgs[scene.bookIdx], loadedBackImgs[scene.bookIdx], cx, cy, 272 * scaleIn, 378 * scaleIn, flipRad - 0.35, punchScale * 0.96, tiltZ - 0.04, localT);
+        ctx.restore();
+      }
+
+      const isBack = drawPowerBook3D(
+        book, loadedImgs[scene.bookIdx], loadedBackImgs[scene.bookIdx],
+        cx + shakeX, cy + shakeY, 272 * scaleIn, 378 * scaleIn,
+        flipRad, punchScale, tiltZ, localT
+      );
+
+      // Sleek open editorial typography on LEFT & RIGHT wings (zero boxes!)
+      drawEditorialWings(book, isBack, localT, Math.min(enter, exit), 2.95);
+
+      // Crisp centered caption directly underneath the book
+      const badgeY = 524, badgeW = 220, badgeH = 30;
+      ctx.fillStyle = isBack ? book.accent : 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = book.accent; ctx.lineWidth = 1.3;
+      roundRectPath(cx - badgeW / 2, badgeY - 21, badgeW, badgeH, 15); ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = 'center'; ctx.direction = 'rtl';
+      ctx.fillStyle = isBack ? '#0D0A07' : '#FFE6B0';
+      ctx.font = '800 13px "Cairo", sans-serif';
+      ctx.fillText(isBack ? `الغلاف الخلفي · ${book.num}/08 ↺` : `الغلاف الأمامي · ${book.num}/08 ↻`, cx, badgeY - 1);
+
+      drawCenteredRTL(book.title, cx, 586, 980, 48, '900 40px "Cairo", sans-serif', '#FFF8EB', clamp01((localT - 0.15) / 0.65));
+      const lineW = 160 * easeOutCubic(clamp01((localT - 0.30) / 0.55));
+      ctx.fillStyle = book.accent; ctx.fillRect(cx - lineW / 2, 604, lineW, 2.5);
+
+      const subText = isBack ? book.backSub : book.sub;
+      const subProg = isBack ? clamp01((localT - 2.98) / 0.65) : clamp01((localT - 0.55) / 0.75);
+      drawCenteredRTL(subText, cx, 642, 1020, 34, '700 22px "Cairo", sans-serif', book.accent, subProg);
+      ctx.restore();
+
+    } else if (scene.id === 'stickers') {
+      const book = BOOKS[7];
+      const enter = easeOutCubic(clamp01(localT / 0.55));
+      const exit = clamp01((scene.dur - localT) / 0.38);
+
+      drawRoyalBackground(t, book.accent, book.jewel, 8);
+      drawLuxuryBookPedestal(W / 2, 488, 220, t, book.accent, book.jewel);
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+      const cx = W / 2, cy = 278;
+      const detachP = easeOutBack(clamp01((localT - 1.35) / 0.95));
+      const sheetFade = 1 - clamp01((localT - 1.2) / 0.5);
+
+      // Dramatic explosion shockwave & sparks when the sheet bursts into 15 stickers!
+      drawPowerFlipBurst(cx, cy, localT, 1.28, book.accent, book.jewel);
+
+      // Front-only LANDSCAPE sticker sheet (420 x 268) so stickers stay upright!
+      if (sheetFade > 0.02) {
+        const preShake = localT > 1.0 && localT < 1.25 ? Math.sin(localT * 95) * 6 : 0;
+        ctx.save(); ctx.globalAlpha = Math.min(enter, exit) * sheetFade;
+        drawPowerBook3D(book, loadedImgs[7], null, cx + preShake, cy, 420, 268, 0, 1, 0, localT);
+        ctx.restore();
+      }
+
+      // Clean, well-spaced 5x3 grid strictly inside center safe zone (NEVER touches side or bottom text!)
+      if (localT >= 1.18) {
+        const gapX = 104, gapY = 104, tileSize = 68;
+        for (let i = 0; i < 15; i++) {
+          const col = (i % 5) - 2, row = Math.floor(i / 5) - 1;
+          const delay = i * 0.032;
+          const rawP = clamp01((localT - 1.22 - delay) / 0.72);
+          const p = easeOutBack(rawP);
+          const spinDir = i % 2 === 0 ? 1 : -1;
+          const spinAngle = (1 - easeOutCubic(rawP)) * Math.PI * 2 * spinDir;
+          const startX = cx + col * 34;
+          const startY = cy + row * 32;
+          const tx = startX + (cx + col * gapX - startX) * p;
+          const ty = startY + (cy + row * gapY - startY) * p + Math.sin(localT * 3.1 + i * 0.75) * 6;
+          const sc = 0.35 + 0.65 * clamp01(p) + Math.sin(rawP * Math.PI) * 0.22;
+          drawStickerTile(i, tx, ty, tileSize, STICKER_DEFS[i].rot * clamp01(rawP) + spinAngle, sc, localT);
+        }
+      }
+
+      // Compact tucked editorial wings shifted outward so stickers have wide breathing room
+      ctx.save();
+      ctx.globalAlpha = Math.min(enter, exit);
+      ctx.textAlign = 'left'; ctx.direction = 'ltr';
+      ctx.font = '900 112px "IBM Plex Mono", monospace';
+      ctx.fillStyle = book.accent + '1A';
+      ctx.fillText('08', 48, 255);
+      ctx.fillStyle = book.accent;
+      ctx.fillRect(48, 274, 2.5, 112);
+      ctx.font = '700 13px "IBM Plex Mono", monospace';
+      ctx.fillStyle = '#FFE6B0';
+      ctx.fillText('15 STICKERS', 64, 304);
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = 'rgba(246,241,231,0.58)';
+      ctx.fillText('LANDSCAPE PACK', 64, 328);
+      ctx.fillStyle = book.jewel;
+      ctx.fillText('FRONT ONLY', 64, 352);
+
+      ctx.textAlign = 'right'; ctx.direction = 'ltr';
+      ctx.font = '800 13px "IBM Plex Mono", monospace';
+      ctx.fillStyle = book.accent;
+      ctx.fillText('◆ 15 PIECES', W - 48, 232);
       ctx.direction = 'rtl';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 76px "Cairo", sans-serif';
-      ctx.fillText('بكادج الترم التاني', W / 2, 358 + lift);
-
-      ctx.fillStyle = '#FFD166';
-      ctx.font = '800 36px "Cairo", sans-serif';
-      const sub = 'مستر كمال المراكبي — برمجة';
-      ctx.fillText(sub.slice(0, Math.floor(sub.length * clamp01((localT - 0.35) / 0.95))), W / 2, 434 + lift);
+      ctx.font = '900 22px "Cairo", sans-serif';
+      ctx.fillStyle = '#FFF8EB';
+      ctx.fillText('مميزات الملصقات', W - 48, 266);
+      ctx.fillStyle = book.accent + '88';
+      ctx.fillRect(W - 148, 282, 100, 2);
+      book.frontPoints.forEach((pt, idx) => {
+        const py = 322 + idx * 42;
+        ctx.save();
+        ctx.translate(W - 54, py - 6); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = idx === 0 ? book.accent : book.jewel;
+        ctx.fillRect(-4, -4, 8, 8);
+        ctx.restore();
+        ctx.font = '700 16px "Cairo", sans-serif';
+        ctx.fillStyle = '#EFE6D5';
+        ctx.fillText(pt, W - 70, py);
+      });
       ctx.restore();
 
-    } else if (t < BOOKS_END) {
-      // 03 - 27s: 8 Hero Books with Radar, Shockwave Burst & Kinetic Type
-      const bIdx = Math.min(7, Math.floor((t - INTRO_END) / BOOK_DUR));
-      const localT = (t - INTRO_END) - bIdx * BOOK_DUR;
-      const book = BOOKS[bIdx];
-      const enter = easeOutCubic(clamp01(localT / 0.42));
-      const exit = clamp01((BOOK_DUR - localT) / 0.26);
+      ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillStyle = book.accent;
+      ctx.font = '700 13px "IBM Plex Mono", monospace';
+      ctx.fillText('BOOK 08 / 08  ·  LANDSCAPE  ·  15 DETACHED STICKERS', W / 2, 528);
 
-      drawLuxuryBackground(t, book.color, book.alt, bIdx + 1);
+      drawCenteredRTL('تفكيك ورقة الملصقات', W / 2, 586, 980, 48, '900 40px "Cairo", sans-serif', '#FFF8EB', clamp01((localT - 0.15) / 0.7));
+      ctx.fillStyle = book.accent; ctx.fillRect(W / 2 - 80, 604, 160, 2.5);
+      drawCenteredRTL(book.sub, W / 2, 642, 980, 34, '700 22px "Cairo", sans-serif', '#E5CFA0', clamp01((localT - 0.6) / 0.85));
+      ctx.restore();
 
-      const cx = 1018, cy = 352;
-      drawHexHalo(cx, cy, 240, t, book.alt);
-      drawHudRadar(cx, cy, 185, t, book.color, book.alt);
-      drawEntryBurst(cx, cy, localT, book.color, book.alt);
-      drawLensFlare(localT, cy - 20, book.color);
+    } else if (scene.id === 'code') {
+      const enter = easeOutCubic(clamp01(localT / 0.55));
+      const exit = clamp01((scene.dur - localT) / 0.38);
+
+      drawRoyalBackground(t, '#D9AE60', '#0F766E', 9);
+      const cx = W / 2, cy = 282;
+      drawLuxuryBookPedestal(cx, 480, 250, t, '#D9AE60', '#0F766E');
+      drawOrbitRing(cx, cy, 278, t * 0.8, '#D9AE60');
+
+      // Powerful card flip with shockwave burst at 2.55s
+      let flipRad = 0, punchScale = 1;
+      if (localT >= 1.95 && localT < 3.05) {
+        const fP = (localT - 1.95) / 1.10;
+        flipRad = easeOutBack(clamp01(fP)) * (Math.PI * 3); // 540deg whip spin!
+        punchScale = 1 + Math.sin(fP * Math.PI) * 0.18;
+      } else if (localT >= 3.05) flipRad = Math.PI * 3;
+
+      drawPowerFlipBurst(cx, cy, localT, 2.55, '#D9AE60', '#14B8A6');
+
+      const cosA = Math.cos(flipRad), sinA = Math.sin(flipRad);
+      const isBack = cosA < 0;
+      const scaleX = Math.max(0.035, Math.abs(cosA));
+      const cw = 480, ch = 304;
+      const cardY = cy + Math.sin(localT * 1.9) * 6;
 
       ctx.save();
       ctx.globalAlpha = Math.min(enter, exit);
 
-      const slide = easeOutBack(clamp01(localT / 0.52));
-      const bw = 286, bh = 400;
-      drawBookObject(
-        book,
-        loadedImgs[bIdx],
-        cx - bw / 2 + (1 - slide) * 165,
-        cy - bh / 2 + Math.sin(localT * 2.5) * 11,
-        bw,
-        bh,
-        (1 - slide) * 0.2,
-        localT
-      );
+      ctx.save();
+      ctx.translate(cx, cardY);
+      ctx.scale(punchScale, punchScale);
+      ctx.transform(scaleX, sinA * 0.10, 0, 1 - Math.abs(sinA) * 0.04, 0, 0);
 
-      // Left Kinetic Typography Zone (strictly within x: 64..790)
-      const rightEdge = 770, maxTextW = 685;
-
-      // Pill badge above title
-      ctx.fillStyle = book.color + '24';
-      ctx.strokeStyle = book.color + 'AA';
-      ctx.lineWidth = 1.5;
-      roundRectPath(rightEdge - 210, 198, 210, 38, 19);
-      ctx.fill(); ctx.stroke();
-
-      ctx.font = '700 17px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.direction = 'ltr';
-      ctx.fillStyle = book.color;
-      ctx.fillText(`BOOK ${book.num}/08 · ${book.tag}`, rightEdge - 105, 223);
-
-      // Main Title with blinking cursor while typing
-      const titleLines = drawWrappedRTL(
-        book.title, rightEdge, 304, maxTextW, 64,
-        '900 48px "Cairo", sans-serif', '#FFFFFF',
-        clamp01((localT - 0.10) / 0.78), true, localT
-      );
-
-      // Glowing accent progress bar under title
-      const divY = 304 + titleLines * 64 - 22;
-      const barW = 190 * easeOutQuint(clamp01((localT - 0.22) / 0.5));
-      const barGrad = ctx.createLinearGradient(rightEdge - barW, 0, rightEdge, 0);
-      barGrad.addColorStop(0, book.alt);
-      barGrad.addColorStop(1, book.color);
-      ctx.fillStyle = barGrad;
-      ctx.fillRect(rightEdge - barW, divY, barW, 5);
-
-      // Subtitle typing smoothly
-      drawWrappedRTL(
-        book.sub, rightEdge, divY + 52, maxTextW, 44,
-        '700 27px "Cairo", sans-serif', book.alt,
-        clamp01((localT - 0.58) / 0.92), false, localT
-      );
-
-      ctx.restore();
-
-    } else if (t < ALL_BOOKS_END) {
-      // 27 - 30s: All 8 Books Fanned Out Together
-      const localT = t - BOOKS_END;
-      const enter = easeOutCubic(clamp01(localT / 0.42));
-      const exit = clamp01((3.0 - localT) / 0.35);
-
-      drawLuxuryBackground(t, '#FFD166', '#00E5FF', 9);
-      drawEntryBurst(W / 2, 260, localT, '#FFD166', '#00E5FF');
+      ctx.shadowColor = 'rgba(217,174,96,0.38)'; ctx.shadowBlur = 40;
+      ctx.fillStyle = '#141118'; roundRectPath(-cw / 2, -ch / 2, cw, ch, 22); ctx.fill();
+      ctx.shadowBlur = 0;
 
       ctx.save();
-      ctx.globalAlpha = Math.min(enter, exit);
+      roundRectPath(-cw / 2, -ch / 2, cw, ch, 22); ctx.clip();
 
+      if (!isBack) {
+        if (codeFrontImg) {
+          ctx.drawImage(codeFrontImg, -cw / 2, -ch / 2, cw, ch);
+        } else {
+          const fg = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+          fg.addColorStop(0, '#1B161E'); fg.addColorStop(1, '#2B200D');
+          ctx.fillStyle = fg; ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+          ctx.strokeStyle = 'rgba(217,174,96,0.55)'; ctx.lineWidth = 1.5;
+          roundRectPath(-cw / 2 + 16, -ch / 2 + 16, cw - 32, ch - 32, 14); ctx.stroke();
+
+          ctx.fillStyle = '#D9AE60'; roundRectPath(-120, -ch / 2 + 34, 240, 32, 16); ctx.fill();
+          ctx.fillStyle = '#0D0A07'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+          ctx.font = '700 12px "IBM Plex Mono", monospace';
+          ctx.fillText('THE CODEFATHER · VIP CARD', 0, -ch / 2 + 54);
+
+          ctx.direction = 'rtl'; ctx.fillStyle = '#FFF8EB';
+          ctx.font = '900 32px "Cairo", sans-serif';
+          ctx.fillText('كود حل امتحانات شاملة', 0, 4);
+          ctx.fillStyle = '#E5CFA0'; ctx.font = '700 20px "Cairo", sans-serif';
+          ctx.fillText('ثانية بكالوريا — المبدع', 0, 46);
+          ctx.direction = 'ltr'; ctx.fillStyle = 'rgba(217,174,96,0.78)';
+          ctx.font = '700 12px "IBM Plex Mono", monospace';
+          ctx.fillText('KAMALELMARAKBY.COM', 0, ch / 2 - 28);
+        }
+      } else {
+        if (codeBackImg) {
+          ctx.globalAlpha = 0.25; ctx.drawImage(codeBackImg, -cw / 2, -ch / 2, cw, ch); ctx.globalAlpha = 1;
+        }
+        ctx.textAlign = 'center'; ctx.direction = 'rtl';
+        ctx.fillStyle = '#F3D084'; ctx.font = '900 25px "Cairo", sans-serif';
+        ctx.fillText('طريقة استخدام الكارت', 0, -ch / 2 + 48);
+
+        ctx.fillStyle = '#C9BBA3'; ctx.font = '700 13px "Cairo", sans-serif';
+        ctx.fillText('ادخل على KAMALELMARAKBY.COM ← الشحن بكود سنتر', 0, -ch / 2 + 76);
+        ctx.fillText('اكتب الكود المكون من 15 رقم ثم دوس أكد الدفع', 0, -ch / 2 + 98);
+
+        const bx = -SCRATCH_W / 2, by = -ch / 2 + 122;
+        ctx.fillStyle = '#09080C'; ctx.strokeStyle = '#D9AE60'; ctx.lineWidth = 2;
+        roundRectPath(bx - 4, by - 4, SCRATCH_W + 8, SCRATCH_H + 8, 12); ctx.fill(); ctx.stroke();
+
+        // MASKED 15-digit placeholder code (never exposing real code!)
+        ctx.direction = 'ltr'; ctx.fillStyle = '#6EE7B7';
+        ctx.font = '700 28px "IBM Plex Mono", monospace';
+        ctx.fillText('XXXXX-XXXXX-XXXXX', 0, by + SCRATCH_H / 2 + 10);
+
+        const scratchP = clamp01((localT - 3.35) / 3.45);
+        rebuildScratchFoil(scratchP);
+        ctx.save(); roundRectPath(bx, by, SCRATCH_W, SCRATCH_H, 10); ctx.clip();
+        ctx.drawImage(scratchCanvas, bx, by); ctx.restore();
+
+        ctx.direction = 'ltr'; ctx.fillStyle = 'rgba(229,207,160,0.82)';
+        ctx.font = '700 12px "IBM Plex Mono", monospace';
+        ctx.fillText('KAMALELMARAKBY.COM  ·  VERIFIED', 0, ch / 2 - 26);
+      }
+      ctx.fillStyle = `rgba(0,0,0,${(Math.abs(sinA) * 0.40).toFixed(3)})`;
+      ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+
+      ctx.strokeStyle = '#D9AE60'; ctx.lineWidth = 2.8;
+      roundRectPath(-cw / 2, -ch / 2, cw, ch, 22); ctx.stroke();
+      ctx.restore();
+
+      // Golden Coin scratching off back face
+      if (isBack && localT >= 3.15) {
+        const scratchP = clamp01((localT - 3.35) / 3.45);
+        const lx = 24 + scratchP * (SCRATCH_W - 48);
+        const ly = SCRATCH_H / 2 + Math.sin(scratchP * Math.PI * 5.2) * 23;
+        const sx = cx - SCRATCH_W / 2 + lx;
+        const sy = cardY - ch / 2 + 122 + ly;
+        if (scratchP > 0.01 && scratchP < 0.96) {
+          scratchDust.forEach((sp, i) => {
+            const cycle = ((localT * 5.5 + i * 0.25) % 1);
+            const px = sx + Math.cos(sp.angle) * sp.speed * cycle;
+            const py = sy + Math.sin(sp.angle) * sp.speed * cycle + cycle * 18;
+            ctx.globalAlpha = Math.min(enter, exit) * (1 - cycle);
+            ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(px, py, sp.size, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.globalAlpha = Math.min(enter, exit);
+        }
+        if (scratchP < 0.99) {
+          const dropIn = easeOutCubic(clamp01((localT - 3.15) / 0.28));
+          drawLuxuryGoldCoin(sx, sy - (1 - dropIn) * 85, Math.sin(localT * 12) * 0.16 - 0.18);
+        }
+      }
+
+      // Open editorial left/right wings for code card (zero boxes!)
+      const codeWingObj = {
+        num: 'VIP', englishMotto: 'EXAM ACCESS',
+        accent: '#D9AE60', jewel: '#14B8A6',
+        frontPoints: ['ثانية بكالوريا', 'امتحانات شاملة', 'كود خاص بالبكادج'],
+        backPoints: ['رمز الكود: XXXXX-XXXXX-XXXXX', '9 خطوات تفعيل على المنصة', 'خاص بأصحاب البكادج فقط']
+      };
+      drawEditorialWings(codeWingObj, isBack, localT, Math.min(enter, exit), 2.55);
+
+      ctx.textAlign = 'center'; ctx.direction = 'rtl';
+      const badgeW = 240;
+      ctx.fillStyle = isBack ? '#D9AE60' : 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = '#D9AE60'; ctx.lineWidth = 1.3;
+      roundRectPath(cx - badgeW / 2, 502, badgeW, 30, 15); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = isBack ? '#0D0A07' : '#FFE6B0';
+      ctx.font = '800 13px "Cairo", sans-serif';
+      ctx.fillText(isBack ? 'ضهر الكارت · خربشة بالعملة ★' : 'وش الكارت الأمامي ↻', cx, 522);
+
+      drawCenteredRTL('كود حل امتحانات شاملة', cx, 586, 980, 48, '900 40px "Cairo", sans-serif', '#FFF8EB', clamp01((localT - 0.15) / 0.7));
+      ctx.fillStyle = '#D9AE60'; ctx.fillRect(cx - 80, 604, 160, 2.5);
+      drawCenteredRTL(
+        isBack ? 'العملة الذهبية تكشف رمز التفعيل السري (XXXXX-XXXXX-XXXXX)' : 'بطاقة ثانية بكالوريا — المبدع (تلف 3D قبل الخربشة)',
+        cx, 642, 980, 34, '700 22px "Cairo", sans-serif', '#E5CFA0',
+        clamp01(isBack ? (localT - 2.6) / 0.75 : (localT - 0.6) / 0.8)
+      );
+      ctx.restore();
+
+    } else if (scene.id === 'allbooks') {
+      const enter = easeOutCubic(clamp01(localT / 0.55));
+      const exit = clamp01((scene.dur - localT) / 0.45);
+      drawRoyalBackground(t, '#D9AE60', '#14B8A6', 10);
+
+      ctx.save(); ctx.globalAlpha = Math.min(enter, exit);
       const miniW = 108, miniH = 152, gap = 18;
       const startX = (W - (BOOKS.length * miniW + (BOOKS.length - 1) * gap)) / 2;
       BOOKS.forEach((b, i) => {
-        const p = easeOutBack(clamp01((localT - i * 0.05) / 0.45));
-        drawBookObject(b, loadedImgs[i], startX + i * (miniW + gap), 168 + (1 - p) * 85 + Math.sin(localT * 3 + i) * 5, miniW, miniH, (i % 2 ? 0.05 : -0.05), localT + i * 0.2);
+        const p = easeOutBack(clamp01((localT - i * 0.08) / 0.55));
+        const mx = startX + i * (miniW + gap) + miniW / 2;
+        const my = 175 + miniH / 2 + (1 - p) * 80 + Math.sin(localT * 2.4 + i) * 5;
+        const isSt = i === 7; drawPowerBook3D(b, loadedImgs[i], isSt ? null : loadedBackImgs[i], mx, my, isSt ? miniH : miniW, isSt ? miniW * 0.92 : miniH, isSt ? 0 : Math.sin(localT * 1.1 + i) * 0.25, 1, 0, localT + i * 0.2);
       });
+      ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillStyle = '#FFF8EB';
+      ctx.font = '900 50px "Cairo", sans-serif'; ctx.fillText('بكادج الترم التاني الكاملة', W / 2, 434);
+      ctx.fillStyle = '#E5CFA0'; ctx.font = '800 28px "Cairo", sans-serif';
+      ctx.fillText('للمهندس كمال المراكبي — The CodeFather', W / 2, 480);
 
-      ctx.textAlign = 'center';
-      ctx.direction = 'rtl';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 50px "Cairo", sans-serif';
-      ctx.fillText('بكادج الترم التاني', W / 2, 422);
-
-      ctx.fillStyle = '#FFD166';
-      ctx.font = '800 30px "Cairo", sans-serif';
-      ctx.fillText('للمهندس كمال المراكبي — برمجة', W / 2, 470);
-
-      ctx.fillStyle = '#FFD166';
-      roundRectPath(W / 2 - 245, 500, 490, 64, 32);
-      ctx.fill();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      roundRectPath(W / 2 - 245, 500, 490, 64, 32);
-      ctx.stroke();
-      drawGlobeIcon(W / 2 - 196, 532, 16, t, '#04060A');
-      ctx.direction = 'ltr';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#04060A';
-      ctx.font = '700 26px "IBM Plex Mono", monospace';
-      ctx.fillText('KAMALELMARAKBY.COM', W / 2 + 18, 541);
+      ctx.fillStyle = '#D9AE60'; roundRectPath(W / 2 - 245, 514, 490, 62, 31); ctx.fill();
+      drawGlobeIcon(W / 2 - 196, 545, 15, t, '#0D0A07');
+      ctx.direction = 'ltr'; ctx.fillStyle = '#0D0A07'; ctx.font = '700 25px "IBM Plex Mono", monospace';
+      ctx.fillText('KAMALELMARAKBY.COM', W / 2 + 16, 554);
       ctx.restore();
 
     } else {
-      // 30 - 40s (FULL 10s FINALE): Split Dual Full-Screen Portraits + Rising Embers + Cinematic Dimming
-      const localT = t - ALL_BOOKS_END;
-      const fadeIn = easeOutCubic(clamp01(localT / 0.85));
-      const zoom = 1.0 + (localT / 10.0) * 0.07;
+      // 5.0s ULTRA-STYLISH FINALE: Sculpted Dual Luxury Frames (marwan.jpg LEFT | marwan1.jpg RIGHT)
+      drawRoyalBackground(t, '#D9AE60', '#14B8A6', 10);
+      const fadeIn = easeOutCubic(clamp01(localT / 0.55));
+      const pop = easeOutBack(clamp01(localT / 0.72));
+      const zoom = 1.0 + (localT / 5.0) * 0.08;
 
-      ctx.fillStyle = '#03050A';
-      ctx.fillRect(0, 0, W, H);
+      // Helper for sculpted luxury beveled arch/shield portrait frame
+      const drawStyledPortrait = (img, cx, cy, r, accent, alt, label, roleAr, roleEn, slideDir) => {
+        const px = cx + (1 - pop) * slideDir * 140;
+        ctx.save();
+        ctx.globalAlpha = fadeIn;
 
+        // Spinning concentric ornate halo rings behind portrait
+        ctx.save();
+        ctx.translate(px, cy);
+        ctx.rotate(t * (slideDir > 0 ? 0.55 : -0.55));
+        ctx.strokeStyle = accent + '55'; ctx.lineWidth = 2; ctx.setLineDash([12, 10]);
+        ctx.beginPath(); ctx.arc(0, 0, r + 24, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = alt + '44'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, r + 38, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Sculpted Octagonal-Diamond Luxury Shield Clip Path
+        const drawShield = (rad) => {
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+            const vx = px + Math.cos(a) * rad;
+            const vy = cy + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+          }
+          ctx.closePath();
+        };
+
+        // Soft glowing drop shadow behind shield
+        ctx.shadowColor = accent + '66'; ctx.shadowBlur = 34;
+        ctx.fillStyle = '#141118'; drawShield(r + 5); ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Portrait clipped inside sculpted shape
+        ctx.save();
+        drawShield(r); ctx.clip();
+        drawFullHalfPortrait(img, px - r, cy - r, r * 2, r * 2, zoom, label, accent);
+        // Subtle glossy diagonal sheen sweep
+        const sx = px - r * 1.5 + ((localT * 190) % (r * 3.8));
+        const sheen = ctx.createLinearGradient(sx, cy - r, sx + 90, cy + r);
+        sheen.addColorStop(0, 'transparent'); sheen.addColorStop(0.5, 'rgba(255,244,214,0.24)'); sheen.addColorStop(1, 'transparent');
+        ctx.fillStyle = sheen; ctx.fillRect(px - r, cy - r, r * 2, r * 2);
+        ctx.restore();
+
+        // Double metallic rim stroke
+        ctx.strokeStyle = accent; ctx.lineWidth = 3.5; drawShield(r + 2); ctx.stroke();
+        ctx.strokeStyle = '#FFF8EB55'; ctx.lineWidth = 1.2; drawShield(r + 10); ctx.stroke();
+
+        // Crisp names directly beneath sculpted portrait
+        const tAlpha = easeOutCubic(clamp01((localT - 0.35) / 0.55));
+        ctx.globalAlpha = fadeIn * tAlpha;
+        ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillStyle = '#FFF8EB';
+        ctx.font = '900 34px "Cairo", sans-serif'; ctx.fillText(roleAr, px, cy + r + 58);
+        ctx.direction = 'ltr'; ctx.fillStyle = accent;
+        ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.fillText(roleEn, px, cy + r + 88);
+        ctx.restore();
+      };
+
+      // LEFT: Eng. Marawan | RIGHT: Eng. Kamal El-Marakby
+      drawStyledPortrait(marawanImg, W * 0.28, 306, 152, '#14B8A6', '#D9AE60', 'marwan.jpg', 'المهندس مروان', 'Eng. Marawan', -1);
+      drawStyledPortrait(marakbyImg, W * 0.72, 306, 152, '#D9AE60', '#14B8A6', 'marwan1.jpg', 'المهندس كمال المراكبي', 'The CodeFather', 1);
+
+      // Center vertical gold emblem connector
+      const midA = easeOutCubic(clamp01((localT - 0.4) / 0.5));
       ctx.save();
-      ctx.globalAlpha = fadeIn;
+      ctx.globalAlpha = fadeIn * midA;
+      ctx.fillStyle = '#D9AE60';
+      ctx.translate(W / 2, 306); ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-10, -10, 20, 20);
+      ctx.restore();
 
-      // LEFT: marawan.jpg | RIGHT: marwan1.jpg
-      drawFullHalfPortrait(marawanImg, 0, 0, W / 2, H, zoom, 'marwan.jpg', '#00E5FF');
-      drawFullHalfPortrait(marakbyImg, W / 2, 0, W / 2, H, zoom, 'marwan1.jpg', '#FFD166');
+      // Bottom Signature Credit Bar
+      const bAlpha = easeOutCubic(clamp01((localT - 0.5) / 0.55));
+      ctx.save();
+      ctx.globalAlpha = fadeIn * bAlpha;
+      ctx.textAlign = 'center'; ctx.direction = 'ltr';
+      ctx.fillStyle = '#F6F1E7'; ctx.font = '700 20px "IBM Plex Mono", monospace';
+      ctx.fillText('Prepared by Eng. Marawan', W / 2, 622);
 
-      // Glowing vertical energy pulse seam in center
-      const seam = ctx.createLinearGradient(0, 0, 0, H);
-      seam.addColorStop(0, 'rgba(0,229,255,0)');
-      seam.addColorStop(0.35, 'rgba(0,229,255,0.75)');
-      seam.addColorStop(0.7, 'rgba(255,209,102,0.85)');
-      seam.addColorStop(1, 'rgba(0,0,0,0.95)');
-      ctx.fillStyle = seam;
-      ctx.fillRect(W / 2 - 2, 0, 4, H);
-
-      // Soft bottom cinematic shadow / dimming gradient
-      const bottomDim = ctx.createLinearGradient(0, H * 0.48, 0, H);
-      bottomDim.addColorStop(0, 'rgba(3,5,10,0)');
-      bottomDim.addColorStop(0.45, 'rgba(3,5,10,0.62)');
-      bottomDim.addColorStop(0.80, 'rgba(3,5,10,0.90)');
-      bottomDim.addColorStop(1, 'rgba(3,5,10,0.97)');
-      ctx.fillStyle = bottomDim;
-      ctx.fillRect(0, H * 0.48, W, H * 0.52);
-
-      // Floating golden & cyan bokeh embers rising across the finale
-      for (let i = 0; i < 28; i++) {
-        const px = ((i * 197 + localT * (14 + (i % 4) * 5)) % W);
-        const py = H - ((localT * (26 + (i % 5) * 9) + i * 73) % (H * 0.85));
-        ctx.fillStyle = i % 2 ? 'rgba(255,209,102,0.45)' : 'rgba(0,229,255,0.40)';
-        ctx.beginPath(); ctx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Staggered razor-sharp credits over bottom shadow
-      const textAlpha = easeOutCubic(clamp01((localT - 0.45) / 0.85));
-      const lift = (1 - textAlpha) * 22;
-      ctx.globalAlpha = fadeIn * textAlpha;
-
-      // LEFT: Eng. Marawan
-      ctx.textAlign = 'center';
-      ctx.direction = 'rtl';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 42px "Cairo", sans-serif';
-      ctx.fillText('المهندس مروان', W * 0.25, 586 + lift);
-      ctx.direction = 'ltr';
-      ctx.fillStyle = '#7CEBFF';
-      ctx.font = '700 20px "IBM Plex Mono", monospace';
-      ctx.fillText('Eng. Marawan', W * 0.25, 622 + lift);
-
-      // RIGHT: Eng. Kamal El-Marakby
-      ctx.direction = 'rtl';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 42px "Cairo", sans-serif';
-      ctx.fillText('المهندس كمال المراكبي', W * 0.75, 586 + lift);
-      ctx.direction = 'ltr';
-      ctx.fillStyle = '#FFD166';
-      ctx.font = '700 20px "IBM Plex Mono", monospace';
-      ctx.fillText('The CodeFather', W * 0.75, 622 + lift);
-
-      // Center Bottom English Credit
-      ctx.direction = 'ltr';
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '700 23px "IBM Plex Mono", monospace';
-      ctx.fillText('Prepared by Eng. Marawan', W / 2, 680 + lift * 0.5);
-
-      // Subtle glowing website + globe badge at top center of finale
-      drawGlobeIcon(W / 2 - 134, 42, 12, t, '#FFD166');
-      ctx.fillStyle = 'rgba(255, 209, 102, 0.92)';
-      ctx.font = '700 17px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('KAMALELMARAKBY.COM', W / 2 - 114, 48);
-
+      drawGlobeIcon(W / 2 - 134, 658, 12, t, '#D9AE60');
+      ctx.fillStyle = '#F3D084'; ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+      ctx.fillText('KAMALELMARAKBY.COM', W / 2 - 114, 664);
       ctx.restore();
     }
 
-    // Bottom neon timeline bar
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    ctx.fillRect(0, H - 7, W, 7);
+    ctx.fillStyle = 'rgba(246,241,231,0.10)'; ctx.fillRect(0, H - 6, W, 6);
     const progW = W * (t / TOTAL_DUR);
     const pGrad = ctx.createLinearGradient(W, 0, 0, 0);
-    pGrad.addColorStop(0, '#FFD166');
-    pGrad.addColorStop(0.5, '#00F5A0');
-    pGrad.addColorStop(1, '#00E5FF');
-    ctx.fillStyle = pGrad;
-    ctx.fillRect(W - progW, H - 7, progW, 7);
+    pGrad.addColorStop(0, '#F3D084'); pGrad.addColorStop(0.5, '#D9AE60'); pGrad.addColorStop(1, '#14B8A6');
+    ctx.fillStyle = pGrad; ctx.fillRect(W - progW, H - 6, progW, 6);
   }
 
-  let startTs = performance.now(), exporting = false;
+  let currentTime = 0, lastFrameTs = null, playing = true, exporting = false, scrubbing = false;
+  function syncTimelineUI(t) {
+    if (!scrubbing) timeSlider.value = t.toFixed(2);
+    timeLabel.textContent = `${fmtTime(t)} / ${fmtTime(TOTAL_DUR)}`;
+  }
+  function togglePlayback() {
+    playing = !playing;
+    togglePlayBtn.textContent = playing ? 'إيقاف مؤقت' : 'تشغيل';
+    lastFrameTs = null;
+  }
+  togglePlayBtn.addEventListener('click', togglePlayback);
+  canvas.addEventListener('click', togglePlayback);
+  restartBtn.addEventListener('click', () => {
+    currentTime = 0; playing = true; togglePlayBtn.textContent = 'إيقاف مؤقت'; lastFrameTs = null;
+    renderAtTime(0); syncTimelineUI(0);
+  });
+  timeSlider.addEventListener('input', () => {
+    scrubbing = true; currentTime = parseFloat(timeSlider.value) || 0;
+    renderAtTime(currentTime); syncTimelineUI(currentTime);
+  });
+  timeSlider.addEventListener('change', () => { scrubbing = false; lastFrameTs = null; });
+
+  try { renderAtTime(0); syncTimelineUI(0); } catch (e) { console.error(e); }
+
   function loop(now) {
-    if (!exporting) renderAtTime(((now - startTs) / 1000) % TOTAL_DUR);
     requestAnimationFrame(loop);
+    if (exporting) return;
+    if (lastFrameTs === null) { lastFrameTs = now; return; }
+    const dt = Math.min(0.05, Math.max(0, (now - lastFrameTs) / 1000));
+    lastFrameTs = now;
+    if (playing && !scrubbing) currentTime = (currentTime + dt) % TOTAL_DUR;
+    try { renderAtTime(currentTime); syncTimelineUI(currentTime); } catch (err) { console.error(err); }
   }
   requestAnimationFrame(loop);
 
   exportBtn.addEventListener('click', () => {
-    if (!window.MediaRecorder) { alert('استخدم Chrome أو Edge لتصدير الفيديو.'); return; }
+    if (!window.MediaRecorder) { showToast('استخدم Chrome أو Edge لتصدير الفيديو.'); return; }
     if (exporting) return;
-    exporting = true;
-    exportBtn.disabled = true;
-
+    exporting = true; exportBtn.disabled = true;
     const stream = canvas.captureStream(30);
     const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
-    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3_200_000 });
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3_400_000 });
     const chunks = [];
     recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
     recorder.onstop = () => {
       const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'codefather-term2-cinematic.webm';
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'codefather-term2-signature.webm'; a.click();
       URL.revokeObjectURL(url);
-      exporting = false;
-      exportBtn.disabled = false;
-      exportBtn.textContent = 'تصدير الفيديو (16:9)';
-      startTs = performance.now();
+      exporting = false; exportBtn.disabled = false; exportBtn.textContent = 'تصدير الفيديو (16:9)';
+      lastFrameTs = null; showToast('تم تصدير الفيديو بنجاح ✓');
     };
-
-    const recStart = performance.now();
-    recorder.start();
+    const recStart = performance.now(); recorder.start();
     function recStep(now) {
       const elapsed = (now - recStart) / 1000;
       if (elapsed >= TOTAL_DUR) { renderAtTime(TOTAL_DUR - 0.01); recorder.stop(); return; }
@@ -1038,10 +1696,11 @@ canvas#stage { display: block; width: 100%; height: 100%; }
     const fullCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     try { await navigator.clipboard.writeText(fullCode); }
     catch {
-      const ta = document.createElement('textarea');
-      ta.value = fullCode; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      const ta = document.createElement('textarea'); ta.value = fullCode;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }
     copyBtn.textContent = 'تم نسخ الكود ✓';
+    showToast('تم نسخ الكود بنجاح');
     setTimeout(() => { copyBtn.textContent = 'نسخ الكود'; }, 2200);
   });
 })();
